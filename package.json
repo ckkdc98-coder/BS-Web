@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Battle Spirits 十二星座篇公網對戰網頁遊戲（Eternal Ver.17.0 規則引擎）",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "workspaces": [
     "shared",
     "server",
