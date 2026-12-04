@@ -1,0 +1,23 @@
+{
+  "name": "bs-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Battle Spirits 十二星座篇公網對戰網頁遊戲（Eternal Ver.17.0 規則引擎）",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "sync:cards": "python3 scripts/sync_official_cards.py && python3 scripts/translate_cards_zh.py"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}

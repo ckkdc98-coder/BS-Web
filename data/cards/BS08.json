@@ -1,0 +1,4365 @@
+[
+  {
+    "id": "BS08-001",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ディノニクソー",
+    "nameJa": "ディノニクソー",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 1,
+    "reductions": [
+      "red"
+    ],
+    "systems": [
+      "地龍"
+    ],
+    "systemsJa": [
+      "地竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 1000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 4000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [],
+    "effectsJa": [],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-001.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-001&card_no2=BS08-001"
+  },
+  {
+    "id": "BS08-002",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "プテラディア捕獲部隊",
+    "nameJa": "プテラディア捕獲部隊",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 2,
+    "reductions": [
+      "red"
+    ],
+    "systems": [
+      "龍人",
+      "翼龍"
+    ],
+    "systemsJa": [
+      "竜人",
+      "翼竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 3000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『此靈魂卡攻擊時』\n『此靈魂卡召喚時』效果持有破壞對手 1 體 BP 3000 以下的靈魂卡。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『このスピリットのアタック時』\n『このスピリットの召喚時』効果を持つBP3000以下の相手のスピリット1体を破壊する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-002.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-002&card_no2=BS08-002"
+  },
+  {
+    "id": "BS08-003",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ダークアンキラーザウルス",
+    "nameJa": "ダークアンキラーザウルス",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 3,
+    "reductions": [
+      "red"
+    ],
+    "systems": [
+      "地龍"
+    ],
+    "systemsJa": [
+      "地竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 3,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『自己的主要階段』\n此靈魂卡が【轉召】的對象になったとき、此靈魂卡を疲勞させることで、【轉召】させずに召喚可以。",
+      "［Lv2-Lv3］『對手的回合』\n抽牌階段以外で對手が抽牌時，破壞對手 1 體 BP 4000 以下的靈魂卡。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『自分のメインステップ』\nこのスピリットが【転召】の対象になったとき、このスピリットを疲労させることで、【転召】させずに召喚できる。",
+      "［Lv2-Lv3］『相手のターン』\nドローステップ以外で相手がドローしたとき、BP4000以下の相手のスピリット1体を破壊する。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-003.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-003&card_no2=BS08-003"
+  },
+  {
+    "id": "BS08-004",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "恐龍人ティラノイド",
+    "nameJa": "恐竜人ティラノイド",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 3,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [
+      "龍人",
+      "地龍"
+    ],
+    "systemsJa": [
+      "竜人",
+      "地竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 5000
+      },
+      {
+        "lv": 3,
+        "core": 6,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］\n自己的場地に靈魂卡が2體以下しかいない間、此靈魂卡はLv3として扱う。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］\n自分のフィールドにスピリットが2体以下しかいない間、このスピリットはLv3として扱う。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-004.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-004&card_no2=BS08-004"
+  },
+  {
+    "id": "BS08-005",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "闘将カタパルドス",
+    "nameJa": "闘将カタパルドス",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 4,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [
+      "古龍",
+      "神将"
+    ],
+    "systemsJa": [
+      "古竜",
+      "神将"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 5000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 7000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『此靈魂卡攻擊時』\n自己的牌組を上から2枚オープン可以。そ的中に系統：「虚神」/「神将」持有靈魂卡カードがあれば1枚手牌に加える。殘ったカードは好きな順番で返回牌組底。",
+      "［Lv2-Lv3］【激突】『此靈魂卡攻擊時』\n對手若場上有可阻擋的靈魂卡，必須進行阻擋。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『このスピリットのアタック時』\n自分のデッキを上から2枚オープンできる。その中に系統：「虚神」/「神将」を持つスピリットカードがあれば1枚手札に加える。残ったカードは好きな順番でデッキの下に戻す。",
+      "［Lv2-Lv3］【激突】『このスピリットのアタック時』\n相手は可能ならば必ずブロックする。"
+    ],
+    "keywords": [
+      "激突"
+    ],
+    "image": "/cards/BS08/BS08-005.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-005&card_no2=BS08-005"
+  },
+  {
+    "id": "BS08-006",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "雷帝龍騎レイブリッツ",
+    "nameJa": "雷帝竜騎レイブリッツ",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 5,
+    "reductions": [
+      "red",
+      "red",
+      "red"
+    ],
+    "systems": [
+      "龍騎",
+      "龍人"
+    ],
+    "systemsJa": [
+      "竜騎",
+      "竜人"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 7000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的主要階段』\n每回合 1 次、自己的手牌にある【轉召】持有靈魂卡カード1枚を【轉召】させずに召喚可以。但是，『此靈魂卡召喚時』效果は發揮されない。",
+      "［Lv2］『自己的攻擊階段』\n系統：「龍帝」/「龍騎」持有自己的靈魂卡全部を、該靈魂卡が持つ最高Lvとして扱う。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のメインステップ』\nターンに1回、自分の手札にある【転召】を持つスピリットカード1枚を【転召】させずに召喚できる。ただし、『このスピリットの召喚時』効果は発揮されない。",
+      "［Lv2］『自分のアタックステップ』\n系統：「龍帝」/「竜騎」を持つ自分のスピリットすべてを、そのスピリットが持つ最高Lvとして扱う。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-006.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-006&card_no2=BS08-006"
+  },
+  {
+    "id": "BS08-007",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "火碎龍プロメテオーズ",
+    "nameJa": "火砕竜プロメテオーズ",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 5,
+    "reductions": [
+      "red",
+      "red",
+      "red",
+      "red"
+    ],
+    "systems": [
+      "星龍"
+    ],
+    "systemsJa": [
+      "星竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 7000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用1以上/廢棄區】\n召喚費用支拂い後、自己的費用1以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2］『此靈魂卡召喚時』\n『此靈魂卡召喚時』效果持有破壞所有 BP 5000 以下的對手靈魂卡。"
+    ],
+    "effectsJa": [
+      "【転召：コスト1以上/トラッシュ】\n召喚コスト支払い後、自分のコスト1以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2］『このスピリットの召喚時』\n『このスピリットの召喚時』効果を持つBP5000以下の相手のスピリットすべてを破壊する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-007.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-007&card_no2=BS08-007"
+  },
+  {
+    "id": "BS08-008",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "黒皇龍ダークヴルム",
+    "nameJa": "黒皇龍ダークヴルム",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 6,
+    "reductions": [
+      "red",
+      "red",
+      "red"
+    ],
+    "systems": [
+      "星龍",
+      "龍人"
+    ],
+    "systemsJa": [
+      "星竜",
+      "竜人"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 6000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 8000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］【激突】『此靈魂卡攻擊時』\n對手若場上有可阻擋的靈魂卡，必須進行阻擋。",
+      "［Lv2-Lv3］『自己的攻擊階段』\n系統：「星龍」持有自己的靈魂卡全部をBP+3000し、さらに【激突】を与える。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］【激突】『このスピリットのアタック時』\n相手は可能ならば必ずブロックする。",
+      "［Lv2-Lv3］『自分のアタックステップ』\n系統：「星竜」を持つ自分のスピリットすべてをBP+3000し、さらに【激突】を与える。"
+    ],
+    "keywords": [
+      "激突",
+      "光導"
+    ],
+    "image": "/cards/BS08/BS08-008.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-008&card_no2=BS08-008"
+  },
+  {
+    "id": "BS08-009",
+    "setCode": "BS08",
+    "rarity": "M",
+    "name": "關将龍皇ドラグロン",
+    "nameJa": "関将龍皇ドラグロン",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 7,
+    "reductions": [
+      "red",
+      "red",
+      "red",
+      "red"
+    ],
+    "systems": [
+      "龍人"
+    ],
+    "systemsJa": [
+      "竜人"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 6000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 10000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用3以上/廢棄區】\n召喚費用支拂い後、自己的費用3以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2］『此靈魂卡召喚時』\n【神速】持有靈魂卡全部を破壞。系統：「龍人」持有靈魂卡で【轉召】時，さらに自己は對手的手牌全部を見て、そ的中的靈魂卡カード1枚を破棄。",
+      "［Lv2］【激突】『此靈魂卡攻擊時』\n對手若場上有可阻擋的靈魂卡，必須進行阻擋。"
+    ],
+    "effectsJa": [
+      "【転召：コスト3以上/トラッシュ】\n召喚コスト支払い後、自分のコスト3以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2］『このスピリットの召喚時』\n【神速】を持つスピリットすべてを破壊する。系統：「竜人」を持つスピリットで【転召】したとき、さらに自分は相手の手札すべてを見て、その中のスピリットカード1枚を破棄する。",
+      "［Lv2］【激突】『このスピリットのアタック時』\n相手は可能ならば必ずブロックする。"
+    ],
+    "keywords": [
+      "激突",
+      "轉召",
+      "神速"
+    ],
+    "image": "/cards/BS08/BS08-009.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-009&card_no2=BS08-009"
+  },
+  {
+    "id": "BS08-010",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "デモ・ボーン",
+    "nameJa": "デモ・ボーン",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 1,
+    "reductions": [],
+    "systems": [
+      "無魔"
+    ],
+    "systemsJa": [
+      "無魔"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 1000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 2000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv2］【呪擊】『此靈魂卡攻擊時』\n此靈魂卡は、阻擋した對手的靈魂卡1體を戰鬥終了時に破壞。"
+    ],
+    "effectsJa": [
+      "［Lv2］【呪撃】『このスピリットのアタック時』\nこのスピリットは、ブロックした相手のスピリット1体をバトル終了時に破壊する。"
+    ],
+    "keywords": [
+      "呪擊"
+    ],
+    "image": "/cards/BS08/BS08-010.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-010&card_no2=BS08-010"
+  },
+  {
+    "id": "BS08-011",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "冥狼士アーモン",
+    "nameJa": "冥狼士アーモン",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 2,
+    "reductions": [
+      "purple"
+    ],
+    "systems": [
+      "冥主"
+    ],
+    "systemsJa": [
+      "冥主"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [],
+    "effectsJa": [],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-011.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-011&card_no2=BS08-011"
+  },
+  {
+    "id": "BS08-012",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ダークスカルデーモン",
+    "nameJa": "ダークスカルデーモン",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 3,
+    "reductions": [
+      "purple"
+    ],
+    "systems": [
+      "冥主"
+    ],
+    "systemsJa": [
+      "冥主"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 3000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『自己的主要階段』\n此靈魂卡が【轉召】的對象になったとき、此靈魂卡を疲勞させることで、【轉召】させずに召喚可以。",
+      "［Lv2-Lv3］『對手的攻擊階段』\nBP6000以下的對手的靈魂卡が攻擊時，對手は、將對手靈魂卡上的 1 個能量移至對手廢棄區。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『自分のメインステップ』\nこのスピリットが【転召】の対象になったとき、このスピリットを疲労させることで、【転召】させずに召喚できる。",
+      "［Lv2-Lv3］『相手のアタックステップ』\nBP6000以下の相手のスピリットがアタックしたとき、相手は、相手のスピリット上のコア1個を相手のトラッシュに置く。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-012.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-012&card_no2=BS08-012"
+  },
+  {
+    "id": "BS08-013",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "アンドレアルファス",
+    "nameJa": "アンドレアルファス",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 3,
+    "reductions": [
+      "purple",
+      "purple"
+    ],
+    "systems": [
+      "夜族",
+      "冥主"
+    ],
+    "systemsJa": [
+      "夜族",
+      "冥主"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 4000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的結束階段』\n自己的廢棄區にあるカード名に「勇者」と入っている靈魂卡カード1枚を召喚可以。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のエンドステップ』\n自分のトラッシュにあるカード名に「勇者」と入っているスピリットカード1枚を召喚できる。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-013.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-013&card_no2=BS08-013"
+  },
+  {
+    "id": "BS08-014",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "冥将アマイモン",
+    "nameJa": "冥将アマイモン",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 4,
+    "reductions": [
+      "purple",
+      "purple"
+    ],
+    "systems": [
+      "冥主",
+      "神将"
+    ],
+    "systemsJa": [
+      "冥主",
+      "神将"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『此靈魂卡破壞時』\n自己的牌組を上から、系統：「虚神」持有靈魂卡カードが出るまで破棄可以（上限6枚）。そ的後、廢棄區にある該靈魂卡カード1枚を返回手牌。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『このスピリットの破壊時』\n自分のデッキを上から、系統：「虚神」を持つスピリットカードが出るまで破棄できる（上限6枚）。その後、トラッシュにあるそのスピリットカード1枚を手札に戻す。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-014.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-014&card_no2=BS08-014"
+  },
+  {
+    "id": "BS08-015",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "闇帝龍騎サブナ・ルーク",
+    "nameJa": "闇帝竜騎サブナ・ルーク",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 5,
+    "reductions": [
+      "purple",
+      "purple",
+      "purple"
+    ],
+    "systems": [
+      "龍騎",
+      "冥主"
+    ],
+    "systemsJa": [
+      "竜騎",
+      "冥主"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 6000
+      },
+      {
+        "lv": 3,
+        "core": 6,
+        "bp": 8000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『自己的主要階段』\n每回合 1 次、自己的手牌にある【轉召】持有靈魂卡カード1枚を【轉召】させずに召喚可以。但是，『此靈魂卡召喚時』效果は發揮されない。",
+      "［Lv2-Lv3］『自己的攻擊階段』\n系統：「龍帝」持有自己的靈魂卡が攻擊時，【轉召】を持たない對手的靈魂卡全部的上的能量1個ずつを、對手的預備區に置く。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『自分のメインステップ』\nターンに1回、自分の手札にある【転召】を持つスピリットカード1枚を【転召】させずに召喚できる。ただし、『このスピリットの召喚時』効果は発揮されない。",
+      "［Lv2-Lv3］『自分のアタックステップ』\n系統：「龍帝」を持つ自分のスピリットがアタックしたとき、【転召】を持たない相手のスピリットすべての上のコア1個ずつを、相手のリザーブに置く。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-015.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-015&card_no2=BS08-015"
+  },
+  {
+    "id": "BS08-016",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "冥蛇士ボティス",
+    "nameJa": "冥蛇士ボティス",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 5,
+    "reductions": [
+      "purple",
+      "purple",
+      "purple",
+      "purple"
+    ],
+    "systems": [
+      "冥主",
+      "妖蛇"
+    ],
+    "systemsJa": [
+      "冥主",
+      "妖蛇"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 6000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 7000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用1以上/廢棄區】\n召喚費用支拂い後、自己的費用1以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2-Lv3］『此靈魂卡召喚時』\n自己從牌組抽 1 張牌。系統：「冥主」持有靈魂卡で【轉召】時，抽牌するカードを3枚に。"
+    ],
+    "effectsJa": [
+      "【転召：コスト1以上/トラッシュ】\n召喚コスト支払い後、自分のコスト1以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2-Lv3］『このスピリットの召喚時』\n自分はデッキから1枚ドローする。系統：「冥主」を持つスピリットで【転召】したとき、ドローするカードを3枚にする。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-016.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-016&card_no2=BS08-016"
+  },
+  {
+    "id": "BS08-017",
+    "setCode": "BS08",
+    "rarity": "M",
+    "name": "骸蛇スカルピオーネ",
+    "nameJa": "骸蛇スカルピオーネ",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 6,
+    "reductions": [
+      "purple",
+      "purple",
+      "purple"
+    ],
+    "systems": [
+      "無魔",
+      "妖蛇"
+    ],
+    "systemsJa": [
+      "無魔",
+      "妖蛇"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 5000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『雙方的主要階段』\n靈魂卡/核心卡/魔法卡的效果以外で能量的數を増やした靈魂卡全部は疲勞。",
+      "［Lv2-Lv3］『此靈魂卡攻擊時』\n此靈魂卡的攻擊によって對手的生命值を減ら時，對手は手牌1枚を破棄。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『お互いのメインステップ』\nスピリット/ネクサス/マジックの効果以外でコアの数を増やしたスピリットすべては疲労する。",
+      "［Lv2-Lv3］『このスピリットのアタック時』\nこのスピリットのアタックによって相手のライフを減らしたとき、相手は手札1枚を破棄する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-017.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-017&card_no2=BS08-017"
+  },
+  {
+    "id": "BS08-018",
+    "setCode": "BS08",
+    "rarity": "M",
+    "name": "暗黒騎士シュヴァルト",
+    "nameJa": "暗黒騎士シュヴァルト",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 7,
+    "reductions": [
+      "purple",
+      "purple",
+      "purple",
+      "purple"
+    ],
+    "systems": [
+      "魔影"
+    ],
+    "systemsJa": [
+      "魔影"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 5000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 7000
+      },
+      {
+        "lv": 3,
+        "core": 6,
+        "bp": 9000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用3以上/廢棄區】\n召喚費用支拂い後、自己的費用3以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2-Lv3］『此靈魂卡召喚時』\n自己的廢棄區にある系統：「魔影」持有靈魂卡カード1枚を返回手牌。",
+      "［Lv2-Lv3］『此靈魂卡攻擊時』\n疲勞状態的對手的費用4以下的靈魂卡全部を破壞。"
+    ],
+    "effectsJa": [
+      "【転召：コスト3以上/トラッシュ】\n召喚コスト支払い後、自分のコスト3以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2-Lv3］『このスピリットの召喚時』\n自分のトラッシュにある系統：「魔影」を持つスピリットカード1枚を手札に戻す。",
+      "［Lv2-Lv3］『このスピリットのアタック時』\n疲労状態の相手のコスト4以下のスピリットすべてを破壊する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-018.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-018&card_no2=BS08-018"
+  },
+  {
+    "id": "BS08-019",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "エメアントマン",
+    "nameJa": "エメアントマン",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 1,
+    "reductions": [],
+    "systems": [
+      "怪蟲",
+      "殼人"
+    ],
+    "systemsJa": [
+      "怪虫",
+      "殻人"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 3000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Ｌv2］『此靈魂卡破壞時』\n從空間將 1 個能量置於自己的預備區。"
+    ],
+    "effectsJa": [
+      "［Lv1-Ｌv2］『このスピリットの破壊時』\nボイドからコア1個を自分のリザーブに置く。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-019.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-019&card_no2=BS08-019"
+  },
+  {
+    "id": "BS08-020",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ディオ・マンティス",
+    "nameJa": "ディオ・マンティス",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 2,
+    "reductions": [
+      "green"
+    ],
+    "systems": [
+      "怪蟲"
+    ],
+    "systemsJa": [
+      "怪虫"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [],
+    "effectsJa": [],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-020.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-020&card_no2=BS08-020"
+  },
+  {
+    "id": "BS08-021",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ブラックアメンボーグ",
+    "nameJa": "ブラックアメンボーグ",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 3,
+    "reductions": [
+      "green"
+    ],
+    "systems": [
+      "怪蟲"
+    ],
+    "systemsJa": [
+      "怪虫"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的主要階段』\n此靈魂卡が【轉召】的對象になったとき、此靈魂卡を疲勞させることで、【轉召】させずに召喚可以。",
+      "［Lv2］『對手的攻擊階段』\nBP6000以下的對手的靈魂卡が攻擊時，對手は、使對手 1 體靈魂卡疲勞。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のメインステップ』\nこのスピリットが【転召】の対象になったとき、このスピリットを疲労させることで、【転召】させずに召喚できる。",
+      "［Lv2］『相手のアタックステップ』\nBP6000以下の相手のスピリットがアタックしたとき、相手は、相手のスピリット1体を疲労させる。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-021.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-021&card_no2=BS08-021"
+  },
+  {
+    "id": "BS08-022",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "マンゴース",
+    "nameJa": "マンゴース",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 3,
+    "reductions": [
+      "green",
+      "green"
+    ],
+    "systems": [
+      "劍獸"
+    ],
+    "systemsJa": [
+      "剣獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 4000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『對手的主要階段』\n對手が抽牌したカード1枚每有 1 個便系統：「劍獸」持有使自己 1 體靈魂卡回復。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『相手のメインステップ』\n相手がドローしたカード1枚につき、系統：「剣獣」を持つ自分のスピリット1体を回復させる。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-022.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-022&card_no2=BS08-022"
+  },
+  {
+    "id": "BS08-023",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "ゲラン准将",
+    "nameJa": "ゲラン准将",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 4,
+    "reductions": [
+      "green",
+      "green"
+    ],
+    "systems": [
+      "爪鳥",
+      "神将"
+    ],
+    "systemsJa": [
+      "爪鳥",
+      "神将"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 4,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］【暴風：1】『此靈魂卡攻擊時』\n此靈魂卡が阻擋されたとき、對手は、使對手 1 體靈魂卡疲勞。",
+      "［Lv2］\n自己的靈魂卡全部が持つ【暴風】的指定體數を+1。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］【暴風：1】『このスピリットのアタック時』\nこのスピリットがブロックされたとき、相手は、相手のスピリット1体を疲労させる。",
+      "［Lv2］\n自分のスピリットすべてが持つ【暴風】の指定体数を+1する。"
+    ],
+    "keywords": [
+      "暴風"
+    ],
+    "image": "/cards/BS08/BS08-023.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-023&card_no2=BS08-023"
+  },
+  {
+    "id": "BS08-024",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "陸帝龍騎ベスピニアー",
+    "nameJa": "陸帝竜騎ベスピニアー",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 5,
+    "reductions": [
+      "green",
+      "green",
+      "green"
+    ],
+    "systems": [
+      "龍騎",
+      "殼人"
+    ],
+    "systemsJa": [
+      "竜騎",
+      "殻人"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 5000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 7000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的主要階段』\n每回合 1 次、自己的手牌にある【轉召】持有靈魂卡カード1枚を【轉召】させずに召喚可以。但是，『此靈魂卡召喚時』效果は發揮されない。",
+      "［Lv2］『自己的攻擊階段』\n系統：「龍帝」持有自己的靈魂卡が、BPを比べ對手的靈魂卡だけを破壞時，對手的生命值的能量1個を對手的預備區に置く。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のメインステップ』\nターンに1回、自分の手札にある【転召】を持つスピリットカード1枚を【転召】させずに召喚できる。ただし、『このスピリットの召喚時』効果は発揮されない。",
+      "［Lv2］『自分のアタックステップ』\n系統：「龍帝」を持つ自分のスピリットが、BPを比べ相手のスピリットだけを破壊したとき、相手のライフのコア1個を相手のリザーブに置く。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-024.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-024&card_no2=BS08-024"
+  },
+  {
+    "id": "BS08-025",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "女王アントレーヌ",
+    "nameJa": "女王アントレーヌ",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 5,
+    "reductions": [
+      "green",
+      "green",
+      "green",
+      "green"
+    ],
+    "systems": [
+      "怪蟲",
+      "殼人"
+    ],
+    "systemsJa": [
+      "怪虫",
+      "殻人"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 7000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用1以上/廢棄區】\n召喚費用支拂い後、自己的費用1以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2］『此靈魂卡召喚時』\n從空間將 2 個能量置於自己的預備區。カード名に「アントマン」と入っている靈魂卡で【轉召】時，置く能量を4個に。"
+    ],
+    "effectsJa": [
+      "【転召：コスト1以上/トラッシュ】\n召喚コスト支払い後、自分のコスト1以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2］『このスピリットの召喚時』\nボイドからコア2個を自分のリザーブに置く。カード名に「アントマン」と入っているスピリットで【転召】したとき、置くコアを4個にする。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-025.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-025&card_no2=BS08-025"
+  },
+  {
+    "id": "BS08-026",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "超重甲蟲ゴライアース",
+    "nameJa": "超重甲蟲ゴライアース",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 6,
+    "reductions": [
+      "green",
+      "green",
+      "green"
+    ],
+    "systems": [
+      "殼蟲"
+    ],
+    "systemsJa": [
+      "殻虫"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 5,
+        "bp": 9000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『此靈魂卡的戰鬥時』\nBPを比べ對手的靈魂卡だけを破壞時，此靈魂卡回復。",
+      "［Lv2］『此靈魂卡的戰鬥時』\n從空間將 1 個能量置於自己的預備區。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『このスピリットのバトル時』\nBPを比べ相手のスピリットだけを破壊したとき、このスピリットは回復する。",
+      "［Lv2］『このスピリットのバトル時』\nボイドからコア1個を自分のリザーブに置く。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-026.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-026&card_no2=BS08-026"
+  },
+  {
+    "id": "BS08-027",
+    "setCode": "BS08",
+    "rarity": "M",
+    "name": "輝虹翼戰士ジュエルグΣ",
+    "nameJa": "輝虹翼戦士ジュエルグΣ",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 7,
+    "reductions": [
+      "green",
+      "green",
+      "green",
+      "green"
+    ],
+    "systems": [
+      "殼人"
+    ],
+    "systemsJa": [
+      "殻人"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 6000
+      },
+      {
+        "lv": 2,
+        "core": 4,
+        "bp": 10000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用3以上/廢棄區】\n召喚費用支拂い後、自己的費用3以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2］【暴風：2】『此靈魂卡攻擊時』\n此靈魂卡が阻擋されたとき、對手は、使對手 2 體靈魂卡疲勞。",
+      "［Lv2］『此靈魂卡攻擊時』\n此靈魂卡的攻擊によって對手的生命值を減ら時，對手的生命值的能量1個を對手的預備區に置く。"
+    ],
+    "effectsJa": [
+      "【転召：コスト3以上/トラッシュ】\n召喚コスト支払い後、自分のコスト3以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2］【暴風：2】『このスピリットのアタック時』\nこのスピリットがブロックされたとき、相手は、相手のスピリット2体を疲労させる。",
+      "［Lv2］『このスピリットのアタック時』\nこのスピリットのアタックによって相手のライフを減らしたとき、相手のライフのコア1個を相手のリザーブに置く。"
+    ],
+    "keywords": [
+      "暴風"
+    ],
+    "image": "/cards/BS08/BS08-027.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-027&card_no2=BS08-027"
+  },
+  {
+    "id": "BS08-028",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ランプスキッド",
+    "nameJa": "ランプスキッド",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 1,
+    "reductions": [],
+    "systems": [
+      "空魚"
+    ],
+    "systemsJa": [
+      "空魚"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 1000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 4000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [],
+    "effectsJa": [],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-028.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-028&card_no2=BS08-028"
+  },
+  {
+    "id": "BS08-029",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "一角魚モノケロック",
+    "nameJa": "一角魚モノケロック",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 3,
+    "reductions": [
+      "white"
+    ],
+    "systems": [
+      "空魚"
+    ],
+    "systemsJa": [
+      "空魚"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Ｌv3］【裝甲：紫/白/藍】\n此靈魂卡は、對手的紫/白/藍的靈魂卡/核心卡/魔法卡的效果を受けない。",
+      "［Lv2-Ｌv3］『對手的攻擊階段』\n此靈魂卡は、【轉召】を持たない對手的靈魂卡全部を疲勞状態で阻擋可以。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Ｌv3］【装甲：紫/白/青】\nこのスピリットは、相手の紫/白/青のスピリット/ネクサス/マジックの効果を受けない。",
+      "［Lv2-Ｌv3］『相手のアタックステップ』\nこのスピリットは、【転召】を持たない相手のスピリットすべてを疲労状態でブロックできる。"
+    ],
+    "keywords": [
+      "轉召",
+      "裝甲"
+    ],
+    "image": "/cards/BS08/BS08-029.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-029&card_no2=BS08-029"
+  },
+  {
+    "id": "BS08-030",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "機人フィアラル",
+    "nameJa": "機人フィアラル",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 3,
+    "reductions": [
+      "white"
+    ],
+    "systems": [
+      "武裝",
+      "機人"
+    ],
+    "systemsJa": [
+      "武装",
+      "機人"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］【裝甲：紅/綠】\n此靈魂卡は、對手的紅/綠的靈魂卡/核心卡/魔法卡的效果を受けない。\n［Lv1-Lv2-Lv3：靈動］\n此靈魂卡を疲勞させることで、本回合期間，系統：「武裝」持有自己的靈魂卡1體をBP+（此靈魂卡的BP）。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］【装甲：赤/緑】\nこのスピリットは、相手の赤/緑のスピリット/ネクサス/マジックの効果を受けない。\n［Lv1-Lv2-Lv3：フラッシュ］\nこのスピリットを疲労させることで、このターンの間、系統：「武装」を持つ自分のスピリット1体をBP+（このスピリットのBP）する。"
+    ],
+    "keywords": [
+      "裝甲"
+    ],
+    "image": "/cards/BS08/BS08-030.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-030&card_no2=BS08-030"
+  },
+  {
+    "id": "BS08-031",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "冥機グングニル",
+    "nameJa": "冥機グングニル",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 3,
+    "reductions": [
+      "white",
+      "white"
+    ],
+    "systems": [
+      "武裝"
+    ],
+    "systemsJa": [
+      "武装"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『自己的主要階段』\n【轉召】持有靈魂卡カードを召喚するとき、此靈魂卡を費用+3。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『自分のメインステップ』\n【転召】を持つスピリットカードを召喚するとき、このスピリットをコスト+3する。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-031.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-031&card_no2=BS08-031"
+  },
+  {
+    "id": "BS08-032",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "知将ゲンドリル",
+    "nameJa": "知将ゲンドリル",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 4,
+    "reductions": [
+      "white",
+      "white"
+    ],
+    "systems": [
+      "機人",
+      "神将"
+    ],
+    "systemsJa": [
+      "機人",
+      "神将"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］【冰壁：紅】『對手的回合』\n對手が紅的魔法卡的效果を使用時，此靈魂卡を疲勞させることで、そ的效果を無効に。",
+      "［Lv2］\n【氷壁】持有自己的靈魂卡全部に“【裝甲：紫/白】此靈魂卡は、對手的紫/白的靈魂卡/核心卡/魔法卡的效果を受けない”という效果を与える。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］【氷壁：赤】『相手のターン』\n相手が赤のマジックの効果を使用したとき、このスピリットを疲労させることで、その効果を無効にする。",
+      "［Lv2］\n【氷壁】を持つ自分のスピリットすべてに“【装甲：紫/白】このスピリットは、相手の紫/白のスピリット/ネクサス/マジックの効果を受けない”という効果を与える。"
+    ],
+    "keywords": [
+      "裝甲",
+      "冰壁"
+    ],
+    "image": "/cards/BS08/BS08-032.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-032&card_no2=BS08-032"
+  },
+  {
+    "id": "BS08-033",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "守護機獸スノパルド",
+    "nameJa": "守護機獣スノパルド",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 4,
+    "reductions": [
+      "white",
+      "white",
+      "white"
+    ],
+    "systems": [
+      "機獸"
+    ],
+    "systemsJa": [
+      "機獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］\n【轉召】を持たない費用3/4的靈魂卡的攻擊では、雙方的生命值は減らされない。",
+      "［Lv2］【裝甲：紫/藍】\n此靈魂卡は、對手的紫/藍的靈魂卡/核心卡/魔法卡的效果を受けない。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］\n【転召】を持たないコスト3/4のスピリットのアタックでは、お互いのライフは減らされない。",
+      "［Lv2］【装甲：紫/青】\nこのスピリットは、相手の紫/青のスピリット/ネクサス/マジックの効果を受けない。"
+    ],
+    "keywords": [
+      "轉召",
+      "裝甲"
+    ],
+    "image": "/cards/BS08/BS08-033.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-033&card_no2=BS08-033"
+  },
+  {
+    "id": "BS08-034",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "空帝龍騎プラチナム",
+    "nameJa": "空帝竜騎プラチナム",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 5,
+    "reductions": [
+      "white",
+      "white",
+      "white"
+    ],
+    "systems": [
+      "龍騎",
+      "武裝"
+    ],
+    "systemsJa": [
+      "竜騎",
+      "武装"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『自己的主要階段』\n每回合 1 次、自己的手牌にある【轉召】持有靈魂卡カード1枚を【轉召】させずに召喚可以。但是，『此靈魂卡召喚時』效果は發揮されない。\n［Lv1-Lv2-Lv3］『對手的攻擊階段』\n阻擋されなかった對手的靈魂卡的BPが此靈魂卡的BP以下時，該靈魂卡的攻擊では自己的生命值は減らされない。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『自分のメインステップ』\nターンに1回、自分の手札にある【転召】を持つスピリットカード1枚を【転召】させずに召喚できる。ただし、『このスピリットの召喚時』効果は発揮されない。\n［Lv1-Lv2-Lv3］『相手のアタックステップ』\nブロックされなかった相手のスピリットのBPがこのスピリットのBP以下のとき、そのスピリットのアタックでは自分のライフは減らされない。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-034.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-034&card_no2=BS08-034"
+  },
+  {
+    "id": "BS08-035",
+    "setCode": "BS08",
+    "rarity": "M",
+    "name": "獸機合神セイ・ドリガン",
+    "nameJa": "獣機合神セイ・ドリガン",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 6,
+    "reductions": [
+      "white",
+      "white",
+      "white",
+      "white"
+    ],
+    "systems": [
+      "機獸",
+      "武裝"
+    ],
+    "systemsJa": [
+      "機獣",
+      "武装"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 5000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 8000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 9000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用3以上/廢棄區】\n召喚費用支拂い後、自己的費用3以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2-Lv3］『對手的攻擊階段』\nステップ開始時、對手的靈魂卡1體を指定可以。該靈魂卡は、こ的ステップ的最初に可能ならば必ず攻擊。",
+      "［Lv2-Lv3］『此靈魂卡的戰鬥時』\n【轉召】を持たない將對手 1 體靈魂卡返回手牌。"
+    ],
+    "effectsJa": [
+      "【転召：コスト3以上/トラッシュ】\n召喚コスト支払い後、自分のコスト3以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2-Lv3］『相手のアタックステップ』\nステップ開始時、相手のスピリット1体を指定できる。そのスピリットは、このステップの最初に可能ならば必ずアタックする。",
+      "［Lv2-Lv3］『このスピリットのバトル時』\n【転召】を持たない相手のスピリット1体を手札に戻す。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-035.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-035&card_no2=BS08-035"
+  },
+  {
+    "id": "BS08-036",
+    "setCode": "BS08",
+    "rarity": "M",
+    "name": "機神獸インフェニット・ヴォルス",
+    "nameJa": "機神獣インフェニット・ヴォルス",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 10,
+    "reductions": [
+      "white",
+      "white",
+      "white",
+      "white",
+      "white",
+      "white"
+    ],
+    "systems": [
+      "虚神",
+      "機獸"
+    ],
+    "systemsJa": [
+      "虚神",
+      "機獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 7000
+      },
+      {
+        "lv": 2,
+        "core": 5,
+        "bp": 10000
+      },
+      {
+        "lv": 3,
+        "core": 10,
+        "bp": 17000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］【冰壁：紫/白/黃/藍】『對手的回合』\n對手が紫/白/黃/藍的魔法卡的效果を使用時，此靈魂卡を疲勞させることで、そ的效果を無効に。",
+      "［Lv2-Lv3］『對手的攻擊階段』\n此靈魂卡は對手的靈魂卡全部を疲勞状態で阻擋可以。",
+      "［Lv3］『此靈魂卡阻擋時』\nBPを比べ對手的靈魂卡だけを破壞時，對手的生命值的能量1個を對手的廢棄區に置く。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］【氷壁：紫/白/黄/青】『相手のターン』\n相手が紫/白/黄/青のマジックの効果を使用したとき、このスピリットを疲労させることで、その効果を無効にする。",
+      "［Lv2-Lv3］『相手のアタックステップ』\nこのスピリットは相手のスピリットすべてを疲労状態でブロックできる。",
+      "［Lv3］『このスピリットのブロック時』\nBPを比べ相手のスピリットだけを破壊したとき、相手のライフのコア1個を相手のトラッシュに置く。"
+    ],
+    "keywords": [
+      "冰壁"
+    ],
+    "image": "/cards/BS08/BS08-036.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-036&card_no2=BS08-036"
+  },
+  {
+    "id": "BS08-037",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "キキーモラ",
+    "nameJa": "キキーモラ",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 1,
+    "reductions": [],
+    "systems": [
+      "小玩"
+    ],
+    "systemsJa": [
+      "小玩"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 1000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 2000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 4000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [],
+    "effectsJa": [],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-037.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-037&card_no2=BS08-037"
+  },
+  {
+    "id": "BS08-038",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "猫娘アニー",
+    "nameJa": "猫娘アニー",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 2,
+    "reductions": [
+      "yellow"
+    ],
+    "systems": [
+      "想獸"
+    ],
+    "systemsJa": [
+      "想獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 3000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "『對手的攻擊階段』\n手牌中的此靈魂卡、自己的生命值が減ったとき、費用を支拂わずに召喚可以。"
+    ],
+    "effectsJa": [
+      "『相手のアタックステップ』\n手札にあるこのスピリットカードは、自分のライフが減ったとき、コストを支払わずに召喚できる。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-038.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-038&card_no2=BS08-038"
+  },
+  {
+    "id": "BS08-039",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ダークチュンポポ",
+    "nameJa": "ダークチュンポポ",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 3,
+    "reductions": [
+      "yellow"
+    ],
+    "systems": [
+      "歌鳥",
+      "想獸"
+    ],
+    "systemsJa": [
+      "歌鳥",
+      "想獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 4000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的主要階段』\n此靈魂卡が【轉召】的對象になったとき、此靈魂卡を疲勞させることで、【轉召】させずに召喚可以。",
+      "［Lv2］『對手的攻擊階段』\n自己的靈魂卡的體數が對手的靈魂卡より少ない間、系統：「想獸」持有自己的靈魂卡全部を、該靈魂卡が持つ最高Lvとして扱う。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のメインステップ』\nこのスピリットが【転召】の対象になったとき、このスピリットを疲労させることで、【転召】させずに召喚できる。",
+      "［Lv2］『相手のアタックステップ』\n自分のスピリットの体数が相手のスピリットより少ない間、系統：「想獣」を持つ自分のスピリットすべてを、そのスピリットが持つ最高Lvとして扱う。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-039.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-039&card_no2=BS08-039"
+  },
+  {
+    "id": "BS08-040",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "天使オリフィア",
+    "nameJa": "天使オリフィア",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 3,
+    "reductions": [
+      "yellow",
+      "yellow"
+    ],
+    "systems": [
+      "天靈"
+    ],
+    "systemsJa": [
+      "天霊"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 3000
+      },
+      {
+        "lv": 3,
+        "core": 3,
+        "bp": 4000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『自己的主要階段』\n此靈魂卡が【轉召】的對象になったとき、從空間將 1 個能量置於自己的生命值。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『自分のメインステップ』\nこのスピリットが【転召】の対象になったとき、ボイドからコア1個を自分のライフに置く。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-040.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-040&card_no2=BS08-040"
+  },
+  {
+    "id": "BS08-041",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "犬将クー・シー",
+    "nameJa": "犬将クー・シー",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 4,
+    "reductions": [
+      "yellow",
+      "yellow"
+    ],
+    "systems": [
+      "想獸",
+      "神将"
+    ],
+    "systemsJa": [
+      "想獣",
+      "神将"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］【聖命】『此靈魂卡攻擊時』\n此靈魂卡的攻擊によって對手的生命值を減ら時，從空間將 1 個能量置於自己的生命值。",
+      "［Lv2-Lv3］『自己的攻擊階段』\n【聖命】持有自己的靈魂卡全部は、Ｌv2/Lv3的對手的靈魂卡から無法被阻擋。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］【聖命】『このスピリットのアタック時』\nこのスピリットのアタックによって相手のライフを減らしたとき、ボイドからコア1個を自分のライフに置く。",
+      "［Lv2-Lv3］『自分のアタックステップ』\n【聖命】を持つ自分のスピリットすべては、Ｌv2/Lv3の相手のスピリットからブロックされない。"
+    ],
+    "keywords": [
+      "聖命"
+    ],
+    "image": "/cards/BS08/BS08-041.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-041&card_no2=BS08-041"
+  },
+  {
+    "id": "BS08-042",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "天使サラティ",
+    "nameJa": "天使サラティ",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 4,
+    "reductions": [
+      "yellow",
+      "yellow",
+      "yellow"
+    ],
+    "systems": [
+      "天靈"
+    ],
+    "systemsJa": [
+      "天霊"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］【聖命】『此靈魂卡攻擊時』\n此靈魂卡的攻擊によって對手的生命值を減ら時，從空間將 1 個能量置於自己的生命值。",
+      "［Lv3］【光芒】『此靈魂卡攻擊時』\n戰鬥終了時、自己がこ的戰鬥で使用した魔法卡カード全部は手牌に戻る。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］【聖命】『このスピリットのアタック時』\nこのスピリットのアタックによって相手のライフを減らしたとき、ボイドからコア1個を自分のライフに置く。",
+      "［Lv3］【光芒】『このスピリットのアタック時』\nバトル終了時、自分がこのバトルで使用したマジックカードすべては手札に戻る。"
+    ],
+    "keywords": [
+      "聖命"
+    ],
+    "image": "/cards/BS08/BS08-042.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-042&card_no2=BS08-042"
+  },
+  {
+    "id": "BS08-043",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "光帝龍騎アルカナジョーカー",
+    "nameJa": "光帝竜騎アルカナジョーカー",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 5,
+    "reductions": [
+      "yellow",
+      "yellow",
+      "yellow"
+    ],
+    "systems": [
+      "龍騎",
+      "四道"
+    ],
+    "systemsJa": [
+      "竜騎",
+      "四道"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 5000
+      },
+      {
+        "lv": 3,
+        "core": 3,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『自己的主要階段』\n每回合 1 次、自己的手牌にある【轉召】持有靈魂卡カード1枚を【轉召】させずに召喚可以。但是，『此靈魂卡召喚時』效果は發揮されない。",
+      "［Lv3］『自己的攻擊階段』\n系統：「龍帝」持有自己的靈魂卡全部は、【轉召】を持たない對手的靈魂卡から無法被阻擋。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『自分のメインステップ』\nターンに1回、自分の手札にある【転召】を持つスピリットカード1枚を【転召】させずに召喚できる。ただし、『このスピリットの召喚時』効果は発揮されない。",
+      "［Lv3］『自分のアタックステップ』\n系統：「龍帝」を持つ自分のスピリットすべては、【転召】を持たない相手のスピリットからブロックされない。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-043.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-043&card_no2=BS08-043"
+  },
+  {
+    "id": "BS08-044",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "アルカナクィーン・パラス",
+    "nameJa": "アルカナクィーン・パラス",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 5,
+    "reductions": [
+      "yellow",
+      "yellow",
+      "yellow",
+      "yellow"
+    ],
+    "systems": [
+      "四道"
+    ],
+    "systemsJa": [
+      "四道"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用1以上/廢棄區】\n召喚費用支拂い後、自己的費用1以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2］『此靈魂卡召喚時』\n自己的廢棄區にあるカード名に「アルカナ」と入っている靈魂卡カード3枚を返回手牌。",
+      "［Lv2］\nカード名に「アルカナ」と入っている自己的靈魂卡1體每有 1 個便此靈魂卡をBP+1000。"
+    ],
+    "effectsJa": [
+      "【転召：コスト1以上/トラッシュ】\n召喚コスト支払い後、自分のコスト1以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2］『このスピリットの召喚時』\n自分のトラッシュにあるカード名に「アルカナ」と入っているスピリットカード3枚を手札に戻す。",
+      "［Lv2］\nカード名に「アルカナ」と入っている自分のスピリット1体につき、このスピリットをBP+1000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-044.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-044&card_no2=BS08-044"
+  },
+  {
+    "id": "BS08-045",
+    "setCode": "BS08",
+    "rarity": "M",
+    "name": "勇者鳳凰ペンタン",
+    "nameJa": "勇者フェニックスペンタン",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 7,
+    "reductions": [
+      "yellow",
+      "yellow",
+      "yellow",
+      "yellow",
+      "yellow"
+    ],
+    "systems": [
+      "歌鳥",
+      "漂精"
+    ],
+    "systemsJa": [
+      "歌鳥",
+      "漂精"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 6000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 8000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用3以上/廢棄區】\n召喚費用支拂い後、自己的費用3以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。",
+      "［Lv2-Lv3］『此靈魂卡攻擊時』\nカード名に「ペンタン」と入っている自己的靈魂卡1體を牌組的上に戻すことで、此靈魂卡回復。",
+      "［Lv3］【聖命】『此靈魂卡攻擊時』\n此靈魂卡的攻擊によって對手的生命值を減ら時，從空間將 1 個能量置於自己的生命值。"
+    ],
+    "effectsJa": [
+      "【転召：コスト3以上/トラッシュ】\n召喚コスト支払い後、自分のコスト3以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。",
+      "［Lv2-Lv3］『このスピリットのアタック時』\nカード名に「ペンタン」と入っている自分のスピリット1体をデッキの上に戻すことで、このスピリットは回復する。",
+      "［Lv3］【聖命】『このスピリットのアタック時』\nこのスピリットのアタックによって相手のライフを減らしたとき、ボイドからコア1個を自分のライフに置く。"
+    ],
+    "keywords": [
+      "聖命"
+    ],
+    "image": "/cards/BS08/BS08-045.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-045&card_no2=BS08-045"
+  },
+  {
+    "id": "BS08-046",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "戰闘獸バビルーザ",
+    "nameJa": "戦闘獣バビルーザ",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 1,
+    "reductions": [
+      "blue"
+    ],
+    "systems": [
+      "戰獸"
+    ],
+    "systemsJa": [
+      "戦獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 1000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 3000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [],
+    "effectsJa": [],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-046.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-046&card_no2=BS08-046"
+  },
+  {
+    "id": "BS08-047",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "豚人チョウハッカイ",
+    "nameJa": "豚人チョウハッカイ",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 2,
+    "reductions": [
+      "blue"
+    ],
+    "systems": [
+      "獸頭",
+      "勇傑"
+    ],
+    "systemsJa": [
+      "獣頭",
+      "勇傑"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 4000
+      },
+      {
+        "lv": 3,
+        "core": 6,
+        "bp": 7000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］\n雙方、抽牌階段以外で抽牌無法。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］\nお互い、ドローステップ以外でドローできない。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-047.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-047&card_no2=BS08-047"
+  },
+  {
+    "id": "BS08-048",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ブラックウガルルム",
+    "nameJa": "ブラックウガルルム",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 3,
+    "reductions": [
+      "blue"
+    ],
+    "systems": [
+      "異合"
+    ],
+    "systemsJa": [
+      "異合"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的主要階段』\n此靈魂卡が【轉召】的對象になったとき、此靈魂卡を疲勞させることで、【轉召】させずに召喚可以。",
+      "［Lv2］『對手的攻擊階段』\n對手的手牌が5枚以上時，自己的靈魂卡全部をBP+3000。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のメインステップ』\nこのスピリットが【転召】の対象になったとき、このスピリットを疲労させることで、【転召】させずに召喚できる。",
+      "［Lv2］『相手のアタックステップ』\n相手の手札が5枚以上のとき、自分のスピリットすべてをBP+3000する。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-048.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-048&card_no2=BS08-048"
+  },
+  {
+    "id": "BS08-049",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "獸司祭ガーネス",
+    "nameJa": "獣司祭ガーネス",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 3,
+    "reductions": [
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "獸頭"
+    ],
+    "systemsJa": [
+      "獣頭"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 4,
+        "bp": 4000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的主要階段』\n此靈魂卡が【轉召】的對象になったとき、空間から能量3個を自己的核心卡1つ的上に置く。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のメインステップ』\nこのスピリットが【転召】の対象になったとき、ボイドからコア3個を自分のネクサス1つの上に置く。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-049.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-049&card_no2=BS08-049"
+  },
+  {
+    "id": "BS08-050",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ボクルガー",
+    "nameJa": "ボクルガー",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 3,
+    "reductions": [
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "異合"
+    ],
+    "systemsJa": [
+      "異合"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 3000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『此靈魂卡召喚時』\n對手的手牌が6枚以上時，對手は手牌を3枚になるように破棄。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『このスピリットの召喚時』\n相手の手札が6枚以上のとき、相手は手札を3枚になるように破棄する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-050.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-050&card_no2=BS08-050"
+  },
+  {
+    "id": "BS08-051",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "古将ドグウ・ゴレム",
+    "nameJa": "古将ドグウ・ゴレム",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 4,
+    "reductions": [
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "造兵",
+      "神将"
+    ],
+    "systemsJa": [
+      "造兵",
+      "神将"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 4,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『此靈魂卡攻擊時』\n自己的牌組を上から、自己的核心卡1つにつき1枚オープン可以。そ的中に系統：「虚神」/「神将」持有靈魂卡カードがあれば1枚手牌に加える。殘ったカードは好きな順番で返回牌組底。",
+      "［Lv2］【強襲：1】『此靈魂卡攻擊時』\n此靈魂卡は、回合中に1回まで、自己的核心卡1つを疲勞させることで回復可以。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『このスピリットのアタック時』\n自分のデッキを上から、自分のネクサス1つにつき1枚オープンできる。その中に系統：「虚神」/「神将」を持つスピリットカードがあれば1枚手札に加える。残ったカードは好きな順番でデッキの下に戻す。",
+      "［Lv2］【強襲：1】『このスピリットのアタック時』\nこのスピリットは、ターン中に1回まで、自分のネクサス1つを疲労させることで回復できる。"
+    ],
+    "keywords": [
+      "強襲"
+    ],
+    "image": "/cards/BS08/BS08-051.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-051&card_no2=BS08-051"
+  },
+  {
+    "id": "BS08-052",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "海帝龍騎ヴァン・ソロミュー",
+    "nameJa": "海帝竜騎ヴァン・ソロミュー",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 5,
+    "reductions": [
+      "blue",
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "龍騎",
+      "異合"
+    ],
+    "systemsJa": [
+      "竜騎",
+      "異合"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 5000
+      },
+      {
+        "lv": 2,
+        "core": 4,
+        "bp": 8000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的主要階段』\n每回合 1 次、自己的手牌にある【轉召】持有靈魂卡カード1枚を【轉召】させずに召喚可以。但是，『此靈魂卡召喚時』效果は發揮されない。",
+      "［Lv1-Lv2］『自己的攻擊階段』\n系統：「龍帝」持有自己的靈魂卡が攻擊時，費用合計4まで、對手的靈魂卡を任意數量破壞可以。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のメインステップ』\nターンに1回、自分の手札にある【転召】を持つスピリットカード1枚を【転召】させずに召喚できる。ただし、『このスピリットの召喚時』効果は発揮されない。",
+      "［Lv1-Lv2］『自分のアタックステップ』\n系統：「龍帝」を持つ自分のスピリットがアタックしたとき、コスト合計4まで、相手のスピリットを好きなだけ破壊できる。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-052.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-052&card_no2=BS08-052"
+  },
+  {
+    "id": "BS08-053",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "夢想法師サンゾール",
+    "nameJa": "夢想法師サンゾール",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 5,
+    "reductions": [
+      "blue",
+      "blue",
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "獸頭",
+      "勇傑"
+    ],
+    "systemsJa": [
+      "獣頭",
+      "勇傑"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 7000
+      },
+      {
+        "lv": 3,
+        "core": 6,
+        "bp": 8000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用1以上/廢棄區】\n召喚費用支拂い後、自己的費用1以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2-Lv3］『此靈魂卡召喚時』\n自己的廢棄區にある[猿人モンゴクウ][豚人チョウハッカイ][鮫人サンゴジョー]1枚ずつを返回手牌。",
+      "［Lv2-Lv3］\n對手は、費用4以下的靈魂卡は回合に1體しか召喚無法。"
+    ],
+    "effectsJa": [
+      "【転召：コスト1以上/トラッシュ】\n召喚コスト支払い後、自分のコスト1以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2-Lv3］『このスピリットの召喚時』\n自分のトラッシュにある[猿人モンゴクウ][豚人チョウハッカイ][鮫人サンゴジョー]1枚ずつを手札に戻す。",
+      "［Lv2-Lv3］\n相手は、コスト4以下のスピリットはターンに1体しか召喚できない。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-053.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-053&card_no2=BS08-053"
+  },
+  {
+    "id": "BS08-054",
+    "setCode": "BS08",
+    "rarity": "M",
+    "name": "異神獸クトゥルム",
+    "nameJa": "異神獣クトゥルム",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 7,
+    "reductions": [
+      "blue",
+      "blue",
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "異合"
+    ],
+    "systemsJa": [
+      "異合"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 2,
+        "bp": 6000
+      },
+      {
+        "lv": 2,
+        "core": 5,
+        "bp": 10000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用3以上/廢棄區】\n召喚費用支拂い後、自己的費用3以上的靈魂卡1體的上的能量全部を自己的廢棄區に置かなければならない。\n［Lv1-Lv2］『此靈魂卡召喚時』\n【轉召】を持たない靈魂卡全部を破壞。"
+    ],
+    "effectsJa": [
+      "【転召：コスト3以上/トラッシュ】\n召喚コスト支払い後、自分のコスト3以上のスピリット1体の上のコアすべてを自分のトラッシュに置かなければならない。\n［Lv1-Lv2］『このスピリットの召喚時』\n【転召】を持たないスピリットすべてを破壊する。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-054.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-054&card_no2=BS08-054"
+  },
+  {
+    "id": "BS08-055",
+    "setCode": "BS08",
+    "rarity": "Ｕ",
+    "name": "龍騎集う円卓",
+    "nameJa": "竜騎集う円卓",
+    "category": "nexus",
+    "colors": [
+      "red"
+    ],
+    "cost": 3,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 1,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『對手的攻擊階段』\nBP5000以下的對手的靈魂卡的攻擊によって自己的生命值が減らされたとき、該靈魂卡を破壞。",
+      "［Lv2］『自己的攻擊階段』\n系統：「龍帝」/「龍騎」持有自己的靈魂卡全部は、對手的靈魂卡的效果的對象になるたび、自己的手牌1枚を破棄することで、そ的效果を受けない。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『相手のアタックステップ』\nBP5000以下の相手のスピリットのアタックによって自分のライフが減らされたとき、そのスピリットを破壊する。",
+      "［Lv2］『自分のアタックステップ』\n系統：「龍帝」/「竜騎」を持つ自分のスピリットすべては、相手のスピリットの効果の対象になるたび、自分の手札1枚を破棄することで、その効果を受けない。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-055.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-055&card_no2=BS08-055"
+  },
+  {
+    "id": "BS08-056",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "太陽石の神殿",
+    "nameJa": "太陽石の神殿",
+    "category": "nexus",
+    "colors": [
+      "red"
+    ],
+    "cost": 5,
+    "reductions": [
+      "red",
+      "red",
+      "red"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 1,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『自己的攻擊階段』\n【激突】持有自己的靈魂卡1體が自己的回合的最初的攻擊をし、BPを比べ對手的靈魂卡だけを破壞時，BP合計（破壞した靈魂卡的BP）まで、對手的靈魂卡を任意數量破壞可以。",
+      "［Lv2］『自己的攻擊階段』\n【激突】持有自己的靈魂卡が破壞されたとき、自己的生命值的能量1個を空間に置くことで、回復状態で自己的場地に戻る。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のアタックステップ』\n【激突】を持つ自分のスピリット1体が自分のターンの最初のアタックをし、BPを比べ相手のスピリットだけを破壊したとき、BP合計（破壊したスピリットのBP）まで、相手のスピリットを好きなだけ破壊できる。",
+      "［Lv2］『自分のアタックステップ』\n【激突】を持つ自分のスピリットが破壊されたとき、自分のライフのコア1個をボイドに置くことで、回復状態で自分のフィールドに戻る。"
+    ],
+    "keywords": [
+      "激突"
+    ],
+    "image": "/cards/BS08/BS08-056.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-056&card_no2=BS08-056"
+  },
+  {
+    "id": "BS08-057",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "赤き砂の座",
+    "nameJa": "赤き砂の座",
+    "category": "nexus",
+    "colors": [
+      "purple"
+    ],
+    "cost": 3,
+    "reductions": [
+      "purple",
+      "purple"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 1,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『雙方的攻擊階段』\n能量が1個しか置かれていない靈魂卡は攻擊無法。",
+      "［Lv2］『自己的主要階段』\n【轉召】持有靈魂卡カードを召喚するとき、系統：「冥主」持有自己的靈魂卡全部を費用+3。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『お互いのアタックステップ』\nコアが1個しか置かれていないスピリットはアタックできない。",
+      "［Lv2］『自分のメインステップ』\n【転召】を持つスピリットカードを召喚するとき、系統：「冥主」を持つ自分のスピリットすべてをコスト+3する。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-057.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-057&card_no2=BS08-057"
+  },
+  {
+    "id": "BS08-058",
+    "setCode": "BS08",
+    "rarity": "Ｕ",
+    "name": "倒逆ピラミッド群",
+    "nameJa": "倒逆ピラミッド群",
+    "category": "nexus",
+    "colors": [
+      "purple"
+    ],
+    "cost": 4,
+    "reductions": [
+      "purple",
+      "purple"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『對手的結束階段』\nBP5000以下的對手的靈魂卡1體的上的能量1個を對手的預備區に置く。",
+      "［Lv2］『自己的攻擊階段』\n系統：「冥主」持有自己的靈魂卡的攻擊によって對手的生命值を減ら時，そ的能量は預備區ではなく移至空間。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『相手のエンドステップ』\nBP5000以下の相手のスピリット1体の上のコア1個を相手のリザーブに置く。",
+      "［Lv2］『自分のアタックステップ』\n系統：「冥主」を持つ自分のスピリットのアタックによって相手のライフを減らしたとき、そのコアはリザーブではなくボイドに置かれる。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-058.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-058&card_no2=BS08-058"
+  },
+  {
+    "id": "BS08-059",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "聖なる柱状彫刻",
+    "nameJa": "聖なる柱状彫刻",
+    "category": "nexus",
+    "colors": [
+      "green"
+    ],
+    "cost": 3,
+    "reductions": [
+      "green",
+      "green"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『雙方的攻擊階段』\n靈魂卡全部的上的能量的數はLv1費用より少なくならない。",
+      "［Lv2］『對手的攻擊階段』\n自己的生命值が減らされたとき、自己的手牌にある【轉召】持有靈魂卡カード1枚を、【轉召】させずに召喚可以。但是，『此靈魂卡召喚時』效果は發揮されない。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『お互いのアタックステップ』\nスピリットすべての上のコアの数はLv1コストより少なくならない。",
+      "［Lv2］『相手のアタックステップ』\n自分のライフが減らされたとき、自分の手札にある【転召】を持つスピリットカード1枚を、【転召】させずに召喚できる。ただし、『このスピリットの召喚時』効果は発揮されない。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-059.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-059&card_no2=BS08-059"
+  },
+  {
+    "id": "BS08-060",
+    "setCode": "BS08",
+    "rarity": "Ｕ",
+    "name": "無限蟻の地底都市",
+    "nameJa": "無限蟻の地底都市",
+    "category": "nexus",
+    "colors": [
+      "green"
+    ],
+    "cost": 4,
+    "reductions": [
+      "green",
+      "green"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 1,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『對手的攻擊階段』\nBP6000以下的對手的靈魂卡が攻擊時，空間から能量1個を、系統：「殼蟲」/「殼人」持有自己的靈魂卡1體的上に置く。",
+      "［Lv2］『自己的結束階段』\n系統：「殼蟲」/「殼人」持有自己的靈魂卡全部を回復させる。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『相手のアタックステップ』\nBP6000以下の相手のスピリットがアタックしたとき、ボイドからコア1個を、系統：「殻虫」/「殻人」を持つ自分のスピリット1体の上に置く。",
+      "［Lv2］『自分のエンドステップ』\n系統：「殻虫」/「殻人」を持つ自分のスピリットすべてを回復させる。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-060.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-060&card_no2=BS08-060"
+  },
+  {
+    "id": "BS08-061",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "共鳴する音叉の塔",
+    "nameJa": "共鳴する音叉の塔",
+    "category": "nexus",
+    "colors": [
+      "white"
+    ],
+    "cost": 3,
+    "reductions": [
+      "white"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 1,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］\n費用4以下的靈魂卡全部的『此靈魂卡召喚時』效果は發揮されない。",
+      "［Lv2］『對手的回合』\n抽牌階段以外で對手が抽牌時，自己は牌組から1枚抽牌可以。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］\nコスト4以下のスピリットすべての『このスピリットの召喚時』効果は発揮されない。",
+      "［Lv2］『相手のターン』\nドローステップ以外で相手がドローしたとき、自分はデッキから1枚ドローできる。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-061.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-061&card_no2=BS08-061"
+  },
+  {
+    "id": "BS08-062",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "超時空重力炉",
+    "nameJa": "超時空重力炉",
+    "category": "nexus",
+    "colors": [
+      "white"
+    ],
+    "cost": 3,
+    "reductions": [
+      "white",
+      "white"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 1,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］\n雙方、費用3以下的靈魂卡カードを召喚するとき、軽減標誌による費用的軽減はできなくなる。",
+      "［Lv2］『自己的主要階段』\n自己が靈魂卡カードを召喚するとき、此核心卡的標誌を白的標誌3つに。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］\nお互い、コスト3以下のスピリットカードを召喚するとき、軽減シンボルによるコストの軽減はできなくなる。",
+      "［Lv2］『自分のメインステップ』\n自分がスピリットカードを召喚するとき、このネクサスのシンボルを白のシンボル3つにする。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-062.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-062&card_no2=BS08-062"
+  },
+  {
+    "id": "BS08-063",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "勝者のグリーンフィールド",
+    "nameJa": "勝者のグリーンフィールド",
+    "category": "nexus",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 3,
+    "reductions": [
+      "yellow"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『雙方的攻擊階段』\n系統：「四道」持有自己的靈魂卡全部をBP+2000。",
+      "［Lv2］『對手的攻擊階段』\n系統：「四道」持有自己的靈魂卡全部は、BPを比べBP7000以下的對手的靈魂卡に破壞されたとき、回復状態で自己的場地に戻る。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『お互いのアタックステップ』\n系統：「四道」を持つ自分のスピリットすべてをBP+2000する。",
+      "［Lv2］『相手のアタックステップ』\n系統：「四道」を持つ自分のスピリットすべては、BPを比べBP7000以下の相手のスピリットに破壊されたとき、回復状態で自分のフィールドに戻る。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-063.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-063&card_no2=BS08-063"
+  },
+  {
+    "id": "BS08-064",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "鳳翼の聖劍",
+    "nameJa": "鳳翼の聖剣",
+    "category": "nexus",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 3,
+    "reductions": [
+      "yellow",
+      "yellow"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 1,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］\n此核心卡が配置された回合的間、自己的牌組は破棄されない。此核心卡カードは對手的靈魂卡的效果で牌組から破棄されたとき、費用を支拂わずに配置される。",
+      "［Lv2］\n【粉碎】以外的對手的靈魂卡的效果で自己的牌組が破棄されるとき、自己的生命值的能量1個を自己的預備區に置くことで、そ的效果を無効に。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］\nこのネクサスが配置されたターンの間、自分のデッキは破棄されない。このネクサスカードは相手のスピリットの効果でデッキから破棄されたとき、コストを支払わずに配置される。",
+      "［Lv2］\n【粉砕】以外の相手のスピリットの効果で自分のデッキが破棄されるとき、自分のライフのコア1個を自分のリザーブに置くことで、その効果を無効にする。"
+    ],
+    "keywords": [
+      "粉砕"
+    ],
+    "image": "/cards/BS08/BS08-064.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-064&card_no2=BS08-064"
+  },
+  {
+    "id": "BS08-065",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "五行寺院",
+    "nameJa": "五行寺院",
+    "category": "nexus",
+    "colors": [
+      "blue"
+    ],
+    "cost": 3,
+    "reductions": [
+      "blue"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『對手的攻擊階段』\n對手的費用3以下的靈魂卡が攻擊時，空間から能量1個を、系統：「獸頭」持有自己的靈魂卡1體的上に置く。",
+      "［Lv2］『雙方的攻擊階段』\n系統：「獸頭」持有自己的靈魂卡全部を、該靈魂卡が持つ最高Lｖとして扱う。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『相手のアタックステップ』\n相手のコスト3以下のスピリットがアタックしたとき、ボイドからコア1個を、系統：「獣頭」を持つ自分のスピリット1体の上に置く。",
+      "［Lv2］『お互いのアタックステップ』\n系統：「獣頭」を持つ自分のスピリットすべてを、そのスピリットが持つ最高Lｖとして扱う。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-065.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-065&card_no2=BS08-065"
+  },
+  {
+    "id": "BS08-066",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "海底に眠りし古代都市",
+    "nameJa": "海底に眠りし古代都市",
+    "category": "nexus",
+    "colors": [
+      "blue"
+    ],
+    "cost": 4,
+    "reductions": [
+      "blue",
+      "blue",
+      "blue"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 2,
+    "effects": [
+      "［Lv1-Lv2］『自己的主要階段』\n系統：「異合」持有自己的靈魂卡が召喚されたとき、從空間將 1 個能量置於自己的預備區。",
+      "［Lv2］\n系統：「異合」持有自己的靈魂卡全部的標誌を、該靈魂卡が持つ標誌と同じ色的標誌2つに。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『自分のメインステップ』\n系統：「異合」を持つ自分のスピリットが召喚されたとき、ボイドからコア1個を自分のリザーブに置く。",
+      "［Lv2］\n系統：「異合」を持つ自分のスピリットすべてのシンボルを、そのスピリットが持つシンボルと同じ色のシンボル2つにする。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-066.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-066&card_no2=BS08-066"
+  },
+  {
+    "id": "BS08-067",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "龍スクランブル",
+    "nameJa": "ドラゴンスクランブル",
+    "category": "magic",
+    "colors": [
+      "red"
+    ],
+    "cost": 3,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n本回合期間，系統：「龍帝」/「龍騎」持有自己的靈魂卡が攻擊時，破壞所有 BP 3000 以下的靈魂卡。こ的效果で破壞した靈魂卡1體每有 1 個便自己從牌組抽 1 張牌。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+2000。"
+    ],
+    "effectsJa": [
+      "[メイン]\nこのターンの間、系統：「龍帝」/「竜騎」を持つ自分のスピリットがアタックしたとき、BP3000以下のスピリットすべてを破壊する。この効果で破壊したスピリット1体につき、自分はデッキから1枚ドローする。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+2000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-067.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-067&card_no2=BS08-067"
+  },
+  {
+    "id": "BS08-068",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "メテオストーム",
+    "nameJa": "メテオストーム",
+    "category": "magic",
+    "colors": [
+      "red"
+    ],
+    "cost": 4,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\n本回合期間，カード名に「ヴルム」と入っている自己的靈魂卡1體に“『此靈魂卡攻擊時』BPを比べ對手的靈魂卡だけを破壞時，此靈魂卡が持つ標誌と同じ數、對手的生命值的能量を對手的預備區に置く”という效果を与える。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\nこのターンの間、カード名に「ヴルム」と入っている自分のスピリット1体に“『このスピリットのアタック時』BPを比べ相手のスピリットだけを破壊したとき、このスピリットが持つシンボルと同じ数、相手のライフのコアを相手のリザーブに置く”という効果を与える。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-068.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-068&card_no2=BS08-068"
+  },
+  {
+    "id": "BS08-069",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ジャッジメントフレア",
+    "nameJa": "ジャッジメントフレア",
+    "category": "magic",
+    "colors": [
+      "red"
+    ],
+    "cost": 6,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\n自己的場地に靈魂卡が2體以上いるとき、對手は、對手的靈魂卡を自己的靈魂卡と同じ體數になるように破壞。こ的效果は、主要階段で使用無法。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\n自分のフィールドにスピリットが2体以上いるとき、相手は、相手のスピリットを自分のスピリットと同じ体数になるように破壊する。この効果は、メインステップで使用できない。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-069.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-069&card_no2=BS08-069"
+  },
+  {
+    "id": "BS08-070",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ターンインフェルノ",
+    "nameJa": "ターンインフェルノ",
+    "category": "magic",
+    "colors": [
+      "purple"
+    ],
+    "cost": 3,
+    "reductions": [
+      "purple",
+      "purple"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n自己的廢棄區にある【轉召】持有靈魂卡カード1枚を返回手牌。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+2000。"
+    ],
+    "effectsJa": [
+      "[メイン]\n自分のトラッシュにある【転召】を持つスピリットカード1枚を手札に戻す。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+2000する。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-070.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-070&card_no2=BS08-070"
+  },
+  {
+    "id": "BS08-071",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ビクティム",
+    "nameJa": "ビクティム",
+    "category": "magic",
+    "colors": [
+      "purple"
+    ],
+    "cost": 4,
+    "reductions": [
+      "purple",
+      "purple",
+      "purple",
+      "purple"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n本回合期間，自己は、靈魂卡カード1枚的召喚に支拂う費用全部、または一部を、費用1每有 1 個便自己的手牌1枚を破棄することで支拂うことが可以。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+2000。"
+    ],
+    "effectsJa": [
+      "[メイン]\nこのターンの間、自分は、スピリットカード1枚の召喚に支払うコストすべて、または一部を、コスト1につき、自分の手札1枚を破棄することで支払うことができる。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+2000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-071.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-071&card_no2=BS08-071"
+  },
+  {
+    "id": "BS08-072",
+    "setCode": "BS08",
+    "rarity": "R",
+    "name": "マインドブレイク",
+    "nameJa": "マインドブレイク",
+    "category": "magic",
+    "colors": [
+      "purple"
+    ],
+    "cost": 5,
+    "reductions": [
+      "purple",
+      "purple"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n自己的靈魂卡上的能量5個を自己的廢棄區に置くことで、對手は、將對手靈魂卡上的 5 個能量移至對手廢棄區。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+3000。"
+    ],
+    "effectsJa": [
+      "[メイン]\n自分のスピリット上のコア5個を自分のトラッシュに置くことで、相手は、相手のスピリット上のコア5個を相手のトラッシュに置く。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+3000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-072.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-072&card_no2=BS08-072"
+  },
+  {
+    "id": "BS08-073",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ライトニングスピード",
+    "nameJa": "ライトニングスピード",
+    "category": "magic",
+    "colors": [
+      "green"
+    ],
+    "cost": 3,
+    "reductions": [
+      "green",
+      "green",
+      "green"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\n本回合期間，自己的手牌にある系統：「殼蟲」/「殼人」持有靈魂卡カード全部に“【神速】此靈魂卡は手牌からフラッシュ的タイミングで召喚可以。こ的とき靈魂卡に置く能量と費用は、全部預備區から支拂われなくてはならない”という效果を与える。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\nこのターンの間、自分の手札にある系統：「殻虫」/「殻人」を持つスピリットカードすべてに“【神速】このスピリットは手札からフラッシュのタイミングで召喚できる。このときスピリットに置くコアとコストは、すべてリザーブから支払われなくてはならない”という効果を与える。"
+    ],
+    "keywords": [
+      "神速"
+    ],
+    "image": "/cards/BS08/BS08-073.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-073&card_no2=BS08-073"
+  },
+  {
+    "id": "BS08-074",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "スナイピングブラスト",
+    "nameJa": "スナイピングブラスト",
+    "category": "magic",
+    "colors": [
+      "green"
+    ],
+    "cost": 4,
+    "reductions": [
+      "green",
+      "green"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n本回合期間，自己的靈魂卡全部を、該靈魂卡が持つ【暴風】的指定體數1每有 1 個便BP+2000。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+2000。"
+    ],
+    "effectsJa": [
+      "[メイン]\nこのターンの間、自分のスピリットすべてを、そのスピリットが持つ【暴風】の指定体数1につき、BP+2000する。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+2000する。"
+    ],
+    "keywords": [
+      "暴風"
+    ],
+    "image": "/cards/BS08/BS08-074.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-074&card_no2=BS08-074"
+  },
+  {
+    "id": "BS08-075",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ダークパワー",
+    "nameJa": "ダークパワー",
+    "category": "magic",
+    "colors": [
+      "green"
+    ],
+    "cost": 4,
+    "reductions": [
+      "green",
+      "green"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\n本回合期間，カード名に「ダーク」/「ブラック」と入っている自己的靈魂卡全部を、疲勞状態的自己的靈魂卡1體每有 1 個便BP+2000。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\nこのターンの間、カード名に「ダーク」/「ブラック」と入っている自分のスピリットすべてを、疲労状態の自分のスピリット1体につき、BP+2000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-075.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-075&card_no2=BS08-075"
+  },
+  {
+    "id": "BS08-076",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "アンブッシュブロッカー",
+    "nameJa": "アンブッシュブロッカー",
+    "category": "magic",
+    "colors": [
+      "white"
+    ],
+    "cost": 3,
+    "reductions": [
+      "white",
+      "white"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\n本回合期間，對手的費用3以下的靈魂卡全部は、可能ならば必ず攻擊。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\nこのターンの間、相手のコスト3以下のスピリットすべては、可能ならば必ずアタックする。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-076.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-076&card_no2=BS08-076"
+  },
+  {
+    "id": "BS08-077",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "インフィニティ之盾",
+    "nameJa": "インフィニティシールド",
+    "category": "magic",
+    "colors": [
+      "white"
+    ],
+    "cost": 4,
+    "reductions": [
+      "white",
+      "white"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\n本回合期間，系統：「機獸」/「武裝」持有自己的靈魂卡全部は、對手的靈魂卡全部を疲勞状態で阻擋可以。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\nこのターンの間、系統：「機獣」/「武装」を持つ自分のスピリットすべては、相手のスピリットすべてを疲労状態でブロックできる。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-077.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-077&card_no2=BS08-077"
+  },
+  {
+    "id": "BS08-078",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "デストラクションバリア",
+    "nameJa": "デストラクションバリア",
+    "category": "magic",
+    "colors": [
+      "white"
+    ],
+    "cost": 4,
+    "reductions": [
+      "white",
+      "white",
+      "white"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\n本回合期間，【轉召】を持たない對手的靈魂卡的攻擊によって自己的生命值が減らされたとき、該靈魂卡を破壞。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\nこのターンの間、【転召】を持たない相手のスピリットのアタックによって自分のライフが減らされたとき、そのスピリットを破壊する。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-078.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-078&card_no2=BS08-078"
+  },
+  {
+    "id": "BS08-079",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "キャッツアイ",
+    "nameJa": "キャッツアイ",
+    "category": "magic",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 3,
+    "reductions": [
+      "yellow",
+      "yellow"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n本回合期間，對手的靈魂卡1體をLv1として扱う。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+2000。"
+    ],
+    "effectsJa": [
+      "[メイン]\nこのターンの間、相手のスピリット1体をLv1として扱う。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+2000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-079.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-079&card_no2=BS08-079"
+  },
+  {
+    "id": "BS08-080",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "マジックミラー",
+    "nameJa": "マジックミラー",
+    "category": "magic",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 4,
+    "reductions": [
+      "yellow",
+      "yellow"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\nこ的靈動時機で對手が直前に使用した魔法卡を、自己がそ的魔法卡を使用したも的として、同じ效果をもう一度だけ發揮可以。但是，こ的效果は[魔法卡ミラー]を對象に無法。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\nこのフラッシュタイミングで相手が直前に使用したマジックを、自分がそのマジックを使用したものとして、同じ効果をもう一度だけ発揮できる。ただし、この効果は[マジックミラー]を対象にできない。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-080.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-080&card_no2=BS08-080"
+  },
+  {
+    "id": "BS08-081",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "ロイヤルストレートフラッシュ",
+    "nameJa": "ロイヤルストレートフラッシュ",
+    "category": "magic",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 10,
+    "reductions": [
+      "yellow",
+      "yellow",
+      "yellow",
+      "yellow",
+      "yellow"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n自己的場地に[アルカナプリンス・オベロ][アルカナプリンセス・アン][アルカナキング・カール][アルカナクィーン・パラス][光帝龍騎アルカナジョーカー]がいるとき、對手的靈魂卡と核心卡全部を破壞。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+4000。"
+    ],
+    "effectsJa": [
+      "[メイン]\n自分のフィールドに[アルカナプリンス・オベロ][アルカナプリンセス・アン][アルカナキング・カール][アルカナクィーン・パラス][光帝竜騎アルカナジョーカー]がいるとき、相手のスピリットとネクサスすべてを破壊する。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+4000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-081.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-081&card_no2=BS08-081"
+  },
+  {
+    "id": "BS08-082",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "グロウアップ",
+    "nameJa": "グロウアップ",
+    "category": "magic",
+    "colors": [
+      "blue"
+    ],
+    "cost": 2,
+    "reductions": [
+      "blue",
+      "blue"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n本回合期間，自己的靈魂卡1體を費用+3。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+2000。"
+    ],
+    "effectsJa": [
+      "[メイン]\nこのターンの間、自分のスピリット1体をコスト+3する。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+2000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-082.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-082&card_no2=BS08-082"
+  },
+  {
+    "id": "BS08-083",
+    "setCode": "BS08",
+    "rarity": "C",
+    "name": "ブレイクバースト",
+    "nameJa": "ブレイクバースト",
+    "category": "magic",
+    "colors": [
+      "blue"
+    ],
+    "cost": 3,
+    "reductions": [
+      "blue"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］\n本回合期間，【粉碎】持有自己的靈魂卡が攻擊時，對手的費用3以下的靈魂卡1體を破壞可以。",
+      "［靈動］\n本回合期間，靈魂卡1體をBP+3000。"
+    ],
+    "effectsJa": [
+      "[メイン]\nこのターンの間、【粉砕】を持つ自分のスピリットがアタックしたとき、相手のコスト3以下のスピリット1体を破壊できる。",
+      "[フラッシュ]\nこのターンの間、スピリット1体をBP+3000する。"
+    ],
+    "keywords": [
+      "粉砕"
+    ],
+    "image": "/cards/BS08/BS08-083.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-083&card_no2=BS08-083"
+  },
+  {
+    "id": "BS08-084",
+    "setCode": "BS08",
+    "rarity": "U",
+    "name": "キマイラアサルト",
+    "nameJa": "キマイラアサルト",
+    "category": "magic",
+    "colors": [
+      "blue"
+    ],
+    "cost": 4,
+    "reductions": [
+      "blue",
+      "blue"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］\n本回合期間，系統：「異合」持有自己的靈魂卡全部に“【強襲：1】『此靈魂卡攻擊時』此靈魂卡は、回合中に1回まで、自己的核心卡1つを疲勞させることで回復可以”という效果を与える。"
+    ],
+    "effectsJa": [
+      "[フラッシュ]\nこのターンの間、系統：「異合」を持つ自分のスピリットすべてに“【強襲：1】『このスピリットのアタック時』このスピリットは、ターン中に1回まで、自分のネクサス1つを疲労させることで回復できる”という効果を与える。"
+    ],
+    "keywords": [
+      "強襲"
+    ],
+    "image": "/cards/BS08/BS08-084.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-084&card_no2=BS08-084"
+  },
+  {
+    "id": "BS08-X29",
+    "setCode": "BS08",
+    "rarity": "X",
+    "name": "戰神龍齊格・瓦魯多",
+    "nameJa": "魔帝龍騎ダーク・クリムゾン",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 7,
+    "reductions": [
+      "red",
+      "red",
+      "red",
+      "red"
+    ],
+    "systems": [
+      "龍騎",
+      "龍帝"
+    ],
+    "systemsJa": [
+      "竜騎",
+      "龍帝"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 6000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 8000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 10000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『此靈魂卡召喚時』\n自己的牌組を上から7枚オープン。そ的中的系統：「龍帝」/「龍騎」持有靈魂卡カード全部を、費用を支拂わず、【轉召】させずに召喚可以。但是，それら的『此靈魂卡召喚時』效果は發揮されない。殘ったカードは破棄。",
+      "［Lv2-Lv3］『此靈魂卡攻擊時』\n系統：「龍帝」持有自己的靈魂卡1體每有 1 個便破壞對手 1 體 BP 5000 以下的靈魂卡。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『このスピリットの召喚時』\n自分のデッキを上から7枚オープンする。その中の系統：「龍帝」/「竜騎」を持つスピリットカードすべてを、コストを支払わず、【転召】させずに召喚できる。ただし、それらの『このスピリットの召喚時』効果は発揮されない。残ったカードは破棄する。",
+      "［Lv2-Lv3］『このスピリットのアタック時』\n系統：「龍帝」を持つ自分のスピリット1体につき、BP5000以下の相手のスピリット1体を破壊する。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-X29.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-X29&card_no2=BS08-X29"
+  },
+  {
+    "id": "BS08-X30",
+    "setCode": "BS08",
+    "rarity": "X",
+    "name": "魔界七将アスモディオス",
+    "nameJa": "魔界七将アスモディオス",
+    "category": "spirit",
+    "colors": [
+      "purple"
+    ],
+    "cost": 9,
+    "reductions": [
+      "purple",
+      "purple",
+      "purple",
+      "purple",
+      "purple"
+    ],
+    "systems": [
+      "冥主",
+      "夜族"
+    ],
+    "systemsJa": [
+      "冥主",
+      "夜族"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 7000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 9000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 13000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 2,
+    "effects": [
+      "【轉召：費用6以上/空間】\n召喚費用支拂い後、自己的費用6以上的靈魂卡1體的上的能量全部を空間に置かなければならない。\n［Lv1-Lv2-Lv3］『此靈魂卡召喚時』\n對手的靈魂卡全部的上的能量2個ずつを對手的預備區に置く。[魔界七将デストロード]/[魔界七将ベルゼビート]で【轉召】時，さらに對手は手牌4枚を破棄。",
+      "［Lv3］『此靈魂卡攻擊時』\n對手的靈魂卡上的能量2個を空間に置く。"
+    ],
+    "effectsJa": [
+      "【転召：コスト6以上/ボイド】\n召喚コスト支払い後、自分のコスト6以上のスピリット1体の上のコアすべてをボイドに置かなければならない。\n［Lv1-Lv2-Lv3］『このスピリットの召喚時』\n相手のスピリットすべての上のコア2個ずつを相手のリザーブに置く。[魔界七将デストロード]/[魔界七将ベルゼビート]で【転召】したとき、さらに相手は手札4枚を破棄する。",
+      "［Lv3］『このスピリットのアタック時』\n相手のスピリット上のコア2個をボイドに置く。"
+    ],
+    "keywords": [
+      "轉召"
+    ],
+    "image": "/cards/BS08/BS08-X30.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-X30&card_no2=BS08-X30"
+  },
+  {
+    "id": "BS08-X31",
+    "setCode": "BS08",
+    "rarity": "X",
+    "name": "ブラックタウロス大王",
+    "nameJa": "ブラックタウロス大王",
+    "category": "spirit",
+    "colors": [
+      "green"
+    ],
+    "cost": 8,
+    "reductions": [
+      "green",
+      "green",
+      "green",
+      "green"
+    ],
+    "systems": [
+      "殼蟲",
+      "劍獸"
+    ],
+    "systemsJa": [
+      "殻虫",
+      "剣獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 6000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 9000
+      },
+      {
+        "lv": 3,
+        "core": 7,
+        "bp": 12000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "【轉召：費用3以上/空間】\n召喚費用支拂い後、自己的費用3以上的靈魂卡1體的上的能量全部を空間に置かなければならない。\n［Lv1-Lv2-Lv3］『此靈魂卡攻擊時』\nＢＰを比べ對手的靈魂卡だけを破壞時，對手的生命值的能量1個を對手的預備區に置く。",
+      "［Lv2-Lv3］『此靈魂卡攻擊時』\n對手的生命值を減ら時，此靈魂卡上的能量2個を空間に置くことで、此靈魂卡回復。"
+    ],
+    "effectsJa": [
+      "【転召：コスト3以上/ボイド】\n召喚コスト支払い後、自分のコスト3以上のスピリット1体の上のコアすべてをボイドに置かなければならない。\n［Lv1-Lv2-Lv3］『このスピリットのアタック時』\nＢＰを比べ相手のスピリットだけを破壊したとき、相手のライフのコア1個を相手のリザーブに置く。",
+      "［Lv2-Lv3］『このスピリットのアタック時』\n相手のライフを減らしたとき、このスピリット上のコア2個をボイドに置くことで、このスピリットは回復する。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-X31.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-X31&card_no2=BS08-X31"
+  },
+  {
+    "id": "BS08-X32",
+    "setCode": "BS08",
+    "rarity": "X",
+    "name": "翼神機格蘭・沃登",
+    "nameJa": "翼神機グラン・ウォーデン",
+    "category": "spirit",
+    "colors": [
+      "white"
+    ],
+    "cost": 8,
+    "reductions": [
+      "white",
+      "white",
+      "white",
+      "white",
+      "white"
+    ],
+    "systems": [
+      "武裝",
+      "戰騎"
+    ],
+    "systemsJa": [
+      "武装",
+      "戦騎"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 8000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 9000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 10000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 2,
+    "effects": [
+      "【轉召：費用5以上/空間】\n召喚費用支拂い後、自己的費用5以上的靈魂卡1體的上的能量全部を空間に置かなければならない。\n［Lv1-Lv2-Lv3］【冰壁：紅/紫/綠/白/黃/藍】『對手的回合』\n對手が紅/紫/綠/白/黃/藍的魔法卡的效果を使用時，此靈魂卡を疲勞させることで、そ的效果を無効に。",
+      "［Lv2-Lv3］[翼神機グラン・ウォーデン]以外的、系統：「武裝」持有自己的靈魂卡が疲勞時，此靈魂卡回復。"
+    ],
+    "effectsJa": [
+      "【転召：コスト5以上/ボイド】\n召喚コスト支払い後、自分のコスト5以上のスピリット1体の上のコアすべてをボイドに置かなければならない。\n［Lv1-Lv2-Lv3］【氷壁：赤/紫/緑/白/黄/青】『相手のターン』\n相手が赤/紫/緑/白/黄/青のマジックの効果を使用したとき、このスピリットを疲労させることで、その効果を無効にする。",
+      "［Lv2-Lv3］[翼神機グラン・ウォーデン]以外の、系統：「武装」を持つ自分のスピリットが疲労したとき、このスピリットは回復する。"
+    ],
+    "keywords": [
+      "冰壁"
+    ],
+    "image": "/cards/BS08/BS08-X32.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-X32&card_no2=BS08-X32"
+  },
+  {
+    "id": "BS08-X33",
+    "setCode": "BS08",
+    "rarity": "X",
+    "name": "堕天使ミカファール",
+    "nameJa": "堕天使ミカファール",
+    "category": "spirit",
+    "colors": [
+      "yellow"
+    ],
+    "cost": 7,
+    "reductions": [
+      "yellow",
+      "yellow",
+      "yellow"
+    ],
+    "systems": [
+      "天靈",
+      "導魔"
+    ],
+    "systemsJa": [
+      "天霊",
+      "導魔"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 5000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 6000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 8000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『此靈魂卡召喚時』\n自己的手牌を任意數量破棄。そ的破棄したカード1枚每有 1 個便自己從牌組抽 1 張牌。",
+      "［Lv2-Lv3］『此靈魂卡攻擊時』\n自己的廢棄區にある黃的魔法卡カード1枚を、手牌にあるときと同様に使用可以。",
+      "［Lv3］『雙方的攻擊階段』\n魔法卡的效果が使用されたとき、自己從牌組抽 1 張牌。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『このスピリットの召喚時』\n自分の手札を好きなだけ破棄する。その破棄したカード1枚につき、自分はデッキから1枚ドローする。",
+      "［Lv2-Lv3］『このスピリットのアタック時』\n自分のトラッシュにある黄のマジックカード1枚を、手札にあるときと同様に使用できる。",
+      "［Lv3］『お互いのアタックステップ』\nマジックの効果が使用されたとき、自分はデッキから1枚ドローする。"
+    ],
+    "keywords": [],
+    "image": "/cards/BS08/BS08-X33.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-X33&card_no2=BS08-X33"
+  },
+  {
+    "id": "BS08-X34",
+    "setCode": "BS08",
+    "rarity": "X",
+    "name": "神造巨兵オリハルコン・ゴレム",
+    "nameJa": "神造巨兵オリハルコン・ゴレム",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 7,
+    "reductions": [
+      "blue",
+      "blue",
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "造兵",
+      "勇傑"
+    ],
+    "systemsJa": [
+      "造兵",
+      "勇傑"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 5000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 7000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 10000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］【粉碎】『此靈魂卡攻擊時』\n對手的牌組を上から、此靈魂卡的Lvと同じ枚數破棄。\n［Lv1-Lv2-Lv3］『此靈魂卡攻擊時』\n此靈魂卡的【粉碎】で破棄するカードを、自己的藍的標誌1つにつき+1枚。",
+      "［Lv2-Lv3］【強襲：2】『此靈魂卡攻擊時』\n此靈魂卡は、回合に2回まで、自己的核心卡1つを疲勞させることで回復可以。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］【粉砕】『このスピリットのアタック時』\n相手のデッキを上から、このスピリットのLvと同じ枚数破棄する。\n［Lv1-Lv2-Lv3］『このスピリットのアタック時』\nこのスピリットの【粉砕】で破棄するカードを、自分の青のシンボル1つにつき+1枚する。",
+      "［Lv2-Lv3］【強襲：2】『このスピリットのアタック時』\nこのスピリットは、ターンに2回まで、自分のネクサス1つを疲労させることで回復できる。"
+    ],
+    "keywords": [
+      "粉砕",
+      "強襲"
+    ],
+    "image": "/cards/BS08/BS08-X34.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=BS08-X34&card_no2=BS08-X34"
+  }
+]

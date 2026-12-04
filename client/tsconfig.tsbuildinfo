@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/BattleArena.tsx","./src/components/CardEncyclopedia.tsx","./src/components/CardInspector.tsx","./src/components/DeckBuilderView.tsx","./src/components/LobbyView.tsx","./src/components/RulesModal.tsx","./src/services/wsClient.ts"],"version":"5.9.3"}

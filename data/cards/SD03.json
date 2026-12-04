@@ -1,0 +1,800 @@
+[
+  {
+    "id": "SD03-001",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "太陽龍齊格・阿波羅龍",
+    "nameJa": "ブレイドラ",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 0,
+    "reductions": [],
+    "systems": [
+      "翼龍"
+    ],
+    "systemsJa": [
+      "翼竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 1000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 2000
+      },
+      {
+        "lv": 3,
+        "core": 3,
+        "bp": 3000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [],
+    "effectsJa": [],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-001.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-001&card_no2=SD03-001"
+  },
+  {
+    "id": "SD03-002",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "星龍幼崽",
+    "nameJa": "剣竜人ステゴラス",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 2,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [
+      "龍人",
+      "地龍"
+    ],
+    "systemsJa": [
+      "竜人",
+      "地竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 3000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］自己的場地に靈魂卡が2體以下しかいない間、此靈魂卡はLv3として扱う。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］自分のフィールドにスピリットが2体以下しかいない間、このスピリットはLv3として扱う。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-002.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-002&card_no2=SD03-002"
+  },
+  {
+    "id": "SD03-003",
+    "setCode": "SD03",
+    "rarity": "U",
+    "name": "モルゲザウルス",
+    "nameJa": "モルゲザウルス",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 3,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [
+      "地龍"
+    ],
+    "systemsJa": [
+      "地竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 3000
+      },
+      {
+        "lv": 3,
+        "core": 4,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『此靈魂卡攻擊時』此靈魂卡をBP+2000。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『このスピリットのアタック時』このスピリットをBP+2000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-003.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-003&card_no2=SD03-003"
+  },
+  {
+    "id": "SD03-004",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "角獸ガルナール",
+    "nameJa": "角獣ガルナール",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 4,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [
+      "皇獸"
+    ],
+    "systemsJa": [
+      "皇獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 6000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『此靈魂卡攻擊時』自己的牌組を上から3枚オープン可以。そ的中に系統：「星龍」持有靈魂卡カードか、系統：「星龍」持有合體卡カードがあれば1枚手牌に加える。殘ったカードは好きな順番で返回牌組底。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『このスピリットのアタック時』自分のデッキを上から3枚オープンできる。その中に系統：「星竜」を持つスピリットカードか、系統：「星竜」を持つブレイヴカードがあれば1枚手札に加える。残ったカードは好きな順番でデッキの下に戻す。"
+    ],
+    "keywords": [
+      "光導"
+    ],
+    "image": "/cards/SD03/SD03-004.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-004&card_no2=SD03-004"
+  },
+  {
+    "id": "SD03-005",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "ビッグ・ホーン",
+    "nameJa": "ビッグ・ホーン",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 5,
+    "reductions": [
+      "red",
+      "red",
+      "red",
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "皇獸"
+    ],
+    "systemsJa": [
+      "皇獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": 6000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 8000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [],
+    "effectsJa": [],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-005.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-005&card_no2=SD03-005"
+  },
+  {
+    "id": "SD03-006",
+    "setCode": "SD03",
+    "rarity": "M",
+    "name": "太陽龍ジーク・アポロ龍",
+    "nameJa": "太陽龍ジーク・アポロドラゴン",
+    "category": "spirit",
+    "colors": [
+      "red"
+    ],
+    "cost": 6,
+    "reductions": [
+      "red",
+      "red",
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "神星",
+      "星龍"
+    ],
+    "systemsJa": [
+      "神星",
+      "星竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 4000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 6000
+      },
+      {
+        "lv": 3,
+        "core": 5,
+        "bp": 9000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2-Lv3］『此靈魂卡攻擊時』回復状態的對手的靈魂卡1體を指定し、該靈魂卡に攻擊可以。",
+      "【合體中】［Lv3］『此靈魂卡合體攻擊時』破壞對手 1 體 BP 9000 以下的靈魂卡。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2-Lv3］『このスピリットのアタック時』回復状態の相手のスピリット1体を指定し、そのスピリットにアタックできる。",
+      "《合体時》［Lv3］『このスピリットの合体アタック時』BP9000以下の相手のスピリット1体を破壊する。"
+    ],
+    "keywords": [
+      "合體"
+    ],
+    "image": "/cards/SD03/SD03-006.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-006&card_no2=SD03-006B"
+  },
+  {
+    "id": "SD03-007",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "星龍騎士",
+    "nameJa": "戦竜エルギニアス",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 1,
+    "reductions": [
+      "blue",
+      "red"
+    ],
+    "systems": [
+      "戰獸"
+    ],
+    "systemsJa": [
+      "戦獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 1000
+      },
+      {
+        "lv": 2,
+        "core": 3,
+        "bp": 3000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］此靈魂卡は紅的靈魂卡としても扱う。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］このスピリットは赤のスピリットとしても扱う。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-007.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-007&card_no2=SD03-007"
+  },
+  {
+    "id": "SD03-008",
+    "setCode": "SD03",
+    "rarity": "U",
+    "name": "棟梁マッコイ",
+    "nameJa": "棟梁マッコイ",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 4,
+    "reductions": [
+      "blue",
+      "red"
+    ],
+    "systems": [
+      "創手"
+    ],
+    "systemsJa": [
+      "創手"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 4,
+        "bp": 5000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『此靈魂卡攻擊時』空間から、此靈魂卡的Lvと同じ個數的能量を、自己的核心卡1つ的上に置く。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『このスピリットのアタック時』ボイドから、このスピリットのLvと同じ個数のコアを、自分のネクサス1つの上に置く。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-008.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-008&card_no2=SD03-008"
+  },
+  {
+    "id": "SD03-009",
+    "setCode": "SD03",
+    "rarity": "U",
+    "name": "砲龍巴爾・甘納",
+    "nameJa": "星海獣シー・サーペンダー",
+    "category": "spirit",
+    "colors": [
+      "blue"
+    ],
+    "cost": 5,
+    "reductions": [
+      "blue",
+      "blue",
+      "red",
+      "red"
+    ],
+    "systems": [
+      "異合",
+      "星魂"
+    ],
+    "systemsJa": [
+      "異合",
+      "星魂"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      },
+      {
+        "lv": 2,
+        "core": 4,
+        "bp": 7000
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『此靈魂卡召喚時』對手的費用4以下的靈魂卡1體を破壞。［Lv1-Lv2］【強襲：1】『此靈魂卡攻擊時』此靈魂卡は、回合中に1回まで、自己的核心卡1つを疲勞させることで回復可以。",
+      "［Lv2］『對手的攻擊階段』自己的場地に合體靈魂卡がいる間、費用4以下的靈魂卡は攻擊無法。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『このスピリットの召喚時』相手のコスト4以下のスピリット1体を破壊する。［Lv1-Lv2］【強襲：1】『このスピリットのアタック時』このスピリットは、ターン中に1回まで、自分のネクサス1つを疲労させることで回復できる。",
+      "［Lv2］『相手のアタックステップ』自分のフィールドに合体スピリットがいる間、コスト4以下のスピリットはアタックできない。"
+    ],
+    "keywords": [
+      "強襲"
+    ],
+    "image": "/cards/SD03/SD03-009.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-009&card_no2=SD03-009"
+  },
+  {
+    "id": "SD03-010",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "牙皇蛇龍",
+    "nameJa": "砲竜バル・ガンナー",
+    "category": "brave",
+    "colors": [
+      "red"
+    ],
+    "cost": 4,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [
+      "地龍",
+      "星龍"
+    ],
+    "systemsJa": [
+      "地竜",
+      "星竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 2000
+      }
+    ],
+    "braveBp": 2000,
+    "braveCondition": "費用4以上",
+    "braveConditionJa": "コスト4以上",
+    "symbols": 1,
+    "effects": [
+      "《合體條件：費用4以上》",
+      "【合體中】『此靈魂卡合體攻擊時』自己は牌組から1枚抽牌し、破壞對手 1 體 BP 4000 以下的靈魂卡。"
+    ],
+    "effectsJa": [
+      "《合体条件：コスト4以上》",
+      "《合体時》『このスピリットの合体アタック時』自分はデッキから1枚ドローし、BP4000以下の相手のスピリット1体を破壊する。"
+    ],
+    "keywords": [
+      "合體"
+    ],
+    "image": "/cards/SD03/SD03-010.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-010&card_no2=SD03-010"
+  },
+  {
+    "id": "SD03-011",
+    "setCode": "SD03",
+    "rarity": "R",
+    "name": "鎧殼龍グラウン・ギラス",
+    "nameJa": "鎧殻竜グラウン・ギラス",
+    "category": "brave",
+    "colors": [
+      "red"
+    ],
+    "cost": 4,
+    "reductions": [
+      "red",
+      "red",
+      "blue",
+      "blue"
+    ],
+    "systems": [
+      "星龍"
+    ],
+    "systemsJa": [
+      "星竜"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 3000
+      }
+    ],
+    "braveBp": 3000,
+    "braveCondition": "費用3以上",
+    "braveConditionJa": "コスト3以上",
+    "symbols": 1,
+    "effects": [
+      "［Lv1］『此合體卡召喚時』對手的核心卡1つを破壞。",
+      "《合體條件：費用3以上》",
+      "【合體中】『此靈魂卡合體攻擊時』對手的核心卡1つを破壞。"
+    ],
+    "effectsJa": [
+      "［Lv1］『このブレイヴの召喚時』相手のネクサス1つを破壊する。",
+      "《合体条件：コスト3以上》",
+      "《合体時》『このスピリットの合体アタック時』相手のネクサス1つを破壊する。"
+    ],
+    "keywords": [
+      "合體"
+    ],
+    "image": "/cards/SD03/SD03-011.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-011&card_no2=SD03-011"
+  },
+  {
+    "id": "SD03-012",
+    "setCode": "SD03",
+    "rarity": "U",
+    "name": "大爆炸能量",
+    "nameJa": "牙皇ケルベロード",
+    "category": "brave",
+    "colors": [
+      "blue"
+    ],
+    "cost": 5,
+    "reductions": [
+      "blue",
+      "blue",
+      "red",
+      "red"
+    ],
+    "systems": [
+      "異合",
+      "皇獸"
+    ],
+    "systemsJa": [
+      "異合",
+      "皇獣"
+    ],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 1,
+        "bp": 5000
+      }
+    ],
+    "braveBp": 5000,
+    "braveCondition": "費用5以上",
+    "braveConditionJa": "コスト5以上",
+    "symbols": 1,
+    "effects": [
+      "《合體條件：費用5以上》",
+      "【合體中】『此靈魂卡合體攻擊時』此靈魂卡は、回合中に1回まで、自己的牌組を上から5枚破棄することで回復可以。"
+    ],
+    "effectsJa": [
+      "《合体条件：コスト5以上》",
+      "《合体時》『このスピリットの合体アタック時』このスピリットは、ターン中に1回まで、自分のデッキを上から5枚破棄することで回復できる。"
+    ],
+    "keywords": [
+      "合體"
+    ],
+    "image": "/cards/SD03/SD03-012.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-012&card_no2=SD03-012"
+  },
+  {
+    "id": "SD03-013",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "炎の樂園",
+    "nameJa": "炎の楽園",
+    "category": "nexus",
+    "colors": [
+      "red"
+    ],
+    "cost": 4,
+    "reductions": [
+      "red",
+      "red"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 2,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］自己的手牌にある合體卡カード全部に軽減標誌紅を与える。",
+      "［Lv2］『自己的抽牌階段』抽牌的枚數を+1枚。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］自分の手札にあるブレイヴカードすべてに軽減シンボル赤を与える。",
+      "［Lv2］『自分のドローステップ』ドローの枚数を+1枚する。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-013.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-013&card_no2=SD03-013"
+  },
+  {
+    "id": "SD03-014",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "雙重抽牌",
+    "nameJa": "オリンスピア競技場",
+    "category": "nexus",
+    "colors": [
+      "blue"
+    ],
+    "cost": 3,
+    "reductions": [
+      "blue",
+      "blue"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [
+      {
+        "lv": 1,
+        "core": 0,
+        "bp": null
+      },
+      {
+        "lv": 2,
+        "core": 1,
+        "bp": null
+      }
+    ],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 1,
+    "effects": [
+      "［Lv1-Lv2］『雙方的主要階段』靈魂卡/核心卡/魔法卡的效果で靈魂卡を召喚無法。",
+      "［Lv2］『對手的攻擊階段』合體していない對手的靈魂卡が攻擊するとき、對手は、對手的預備區的能量1個を對手的廢棄區に置かなければ攻擊無法。"
+    ],
+    "effectsJa": [
+      "［Lv1-Lv2］『お互いのメインステップ』スピリット/ネクサス/マジックの効果でスピリットを召喚できない。",
+      "［Lv2］『相手のアタックステップ』合体していない相手のスピリットがアタックするとき、相手は、相手のリザーブのコア1個を相手のトラッシュに置かなければアタックできない。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-014.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-014&card_no2=SD03-014"
+  },
+  {
+    "id": "SD03-015",
+    "setCode": "SD03",
+    "rarity": "U",
+    "name": "流星風暴",
+    "nameJa": "ブレイヴドロー",
+    "category": "magic",
+    "colors": [
+      "red"
+    ],
+    "cost": 5,
+    "reductions": [
+      "red",
+      "red",
+      "red"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［主要］自己從牌組抽 2 張牌。そ的後、自己的牌組を上から3枚オープンし、そ的中に合體卡カードがあれば1枚手牌に加える。殘ったカードは好きな順番で牌組的上に戻す。",
+      "［靈動］本回合期間，靈魂卡1體をBP+2000。"
+    ],
+    "effectsJa": [
+      "［メイン］自分はデッキから2枚ドローする。その後、自分のデッキを上から3枚オープンし、その中にブレイヴカードがあれば1枚手札に加える。残ったカードは好きな順番でデッキの上に戻す。",
+      "［フラッシュ］このターンの間、スピリット1体をBP+2000する。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-015.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-015&card_no2=SD03-015"
+  },
+  {
+    "id": "SD03-016",
+    "setCode": "SD03",
+    "rarity": "R",
+    "name": "サジッタ火焰",
+    "nameJa": "サジッタフレイム",
+    "category": "magic",
+    "colors": [
+      "red"
+    ],
+    "cost": 5,
+    "reductions": [
+      "red",
+      "red",
+      "blue"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］合計BP5000まで對手的靈魂卡を任意數量破壞。或者，對手的核心卡1つを破壞。"
+    ],
+    "effectsJa": [
+      "［フラッシュ］合計BP5000まで相手のスピリットを好きなだけ破壊する。または、相手のネクサス1つを破壊する。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-016.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-016&card_no2=SD03-016"
+  },
+  {
+    "id": "SD03-017",
+    "setCode": "SD03",
+    "rarity": "C",
+    "name": "ブルースプラッシュ",
+    "nameJa": "ブルースプラッシュ",
+    "category": "magic",
+    "colors": [
+      "blue"
+    ],
+    "cost": 4,
+    "reductions": [
+      "blue",
+      "blue"
+    ],
+    "systems": [],
+    "systemsJa": [],
+    "levels": [],
+    "braveBp": null,
+    "braveCondition": null,
+    "braveConditionJa": null,
+    "symbols": 0,
+    "effects": [
+      "［靈動］對手的費用3以下的靈魂卡1體を破壞。或者，自己的廢棄區にある核心卡カード1枚を返回手牌。"
+    ],
+    "effectsJa": [
+      "［フラッシュ］相手のコスト3以下のスピリット1体を破壊する。または、自分のトラッシュにあるネクサスカード1枚を手札に戻す。"
+    ],
+    "keywords": [],
+    "image": "/cards/SD03/SD03-017.webp",
+    "officialUrl": "https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=SD03-017&card_no2=SD03-017"
+  }
+]
