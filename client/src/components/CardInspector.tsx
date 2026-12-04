@@ -6,6 +6,7 @@ import {
   type CardData,
 } from '@bs-web/shared';
 import { ExternalLink, Languages } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface CardInspectorProps {
   card: CardData | null;
@@ -31,7 +32,7 @@ export const CardInspector: React.FC<CardInspectorProps> = ({ card, extraHeader 
           alt={card.name}
           className="inspector-img"
           onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = '/cards/back.webp';
+            (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
           }}
         />
         <div style={{ minWidth: 0, flex: 1 }}>

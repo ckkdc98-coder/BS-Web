@@ -11,7 +11,8 @@ import type {
   SetInfo,
 } from '@bs-web/shared';
 import { BookOpen, Layers, Library, Swords } from 'lucide-react';
-import { wsClient } from './services/wsClient';
+import { gameTransport } from './services/gameTransport';
+import { assetUrl } from './utils/assetUrl';
 import { LobbyView } from './components/LobbyView';
 import { BattleArena } from './components/BattleArena';
 import { DeckBuilderView } from './components/DeckBuilderView';
@@ -26,6 +27,7 @@ const PLAYER_NAME_KEY = 'bs_web_player_name_v1';
 export const App: React.FC = () => {
   const [tab, setTab] = useState<NavTab>('lobby');
   const [connected, setConnected] = useState(false);
+  const [connLabel, setConnLabel] = useState('初始化中...');
 
   const [sets, setSets] = useState<SetInfo[]>([]);
   const [cards, setCards] = useState<CardData[]>([]);
@@ -65,40 +67,83 @@ export const App: React.FC = () => {
     setToast(msg);
     window.setTimeout(() => {
       setToast((cur) => (cur === msg ? null : cur));
-    }, 3400);
+    }, 3600);
   };
 
-  // Load cards, sets, starter decks, rules from server API
+  // Load cards/sets/decks/rules: prefer API if backend server exists, else load bundled static JSON (GitHub Pages free mode!)
   useEffect(() => {
-    const apiBase = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
-    Promise.all([
-      fetch(`${apiBase}/api/sets`).then((r) => r.json()),
-      fetch(`${apiBase}/api/cards`).then((r) => r.json()),
-      fetch(`${apiBase}/api/starter-decks`).then((r) => r.json()),
-      fetch(`${apiBase}/api/rules`).then((r) => r.json()),
-    ])
-      .then(([sData, cData, dData, rData]) => {
+    let cancelled = false;
+
+    async function boot() {
+      const envApi = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
+      let hasBackend = false;
+
+      try {
+        const healthResp = await fetch(`${envApi}/api/health`);
+        if (healthResp.ok) {
+          const ct = healthResp.headers.get('content-type') || '';
+          if (ct.includes('application/json')) hasBackend = true;
+        }
+      } catch {
+        hasBackend = false;
+      }
+
+      try {
+        let sData: SetInfo[];
+        let cData: CardData[];
+        let dData: DeckList[];
+        let rData: Record<string, unknown>;
+
+        if (hasBackend) {
+          [sData, cData, dData, rData] = await Promise.all([
+            fetch(`${envApi}/api/sets`).then((r) => r.json()),
+            fetch(`${envApi}/api/cards`).then((r) => r.json()),
+            fetch(`${envApi}/api/starter-decks`).then((r) => r.json()),
+            fetch(`${envApi}/api/rules`).then((r) => r.json()),
+          ]);
+        } else {
+          [sData, cData, dData, rData] = await Promise.all([
+            fetch(assetUrl('/data/sets.json')).then((r) => r.json()),
+            fetch(assetUrl('/data/cards.json')).then((r) => r.json()),
+            fetch(assetUrl('/data/starter_decks.json')).then((r) => r.json()),
+            fetch(assetUrl('/data/rules_eternal_v17.json')).then((r) => r.json()),
+          ]);
+        }
+
+        if (cancelled) return;
+        const normalizedCards = cData.map((c) => ({
+          ...c,
+          image: assetUrl(c.image),
+        }));
+        const catMap: CardCatalog = {};
+        for (const c of normalizedCards) catMap[c.id] = c;
+
         setSets(sData);
-        setCards(cData);
+        setCards(normalizedCards);
         setStarterDecks(dData);
         setRules(rData);
         if (dData.length > 0) {
-          setSelectedDeckId((prev) =>
-            prev ? prev : dData[0].id
-          );
+          setSelectedDeckId((prev) => (prev ? prev : dData[0].id));
         }
-      })
-      .catch(() => {
-        showToast('無法連接遊戲伺服器讀取官方卡表，請確認後端伺服器已啟動。');
-      })
-      .finally(() => setLoading(false));
-  }, []);
 
-  // Connect WebSocket
-  useEffect(() => {
-    wsClient.connect();
-    const unsubStatus = wsClient.onStatus(setConnected);
-    const unsubMsg = wsClient.subscribe((msg) => {
+        gameTransport.initData(catMap, dData);
+        await gameTransport.connect(hasBackend);
+      } catch {
+        if (!cancelled) {
+          showToast('載入卡表資料失敗，請重新整理頁面。');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    boot();
+
+    const unsubStatus = gameTransport.onStatus(({ connected: ok, modeLabel }) => {
+      setConnected(ok);
+      setConnLabel(modeLabel);
+    });
+    const unsubMsg = gameTransport.subscribe((msg) => {
       switch (msg.type) {
         case 'ROOM_LIST':
           setRooms(msg.rooms);
@@ -126,7 +171,9 @@ export const App: React.FC = () => {
           break;
       }
     });
+
     return () => {
+      cancelled = true;
       unsubStatus();
       unsubMsg();
     };
@@ -164,7 +211,7 @@ export const App: React.FC = () => {
     mode: 'pvp' | 'ai';
     aiDeckId?: string;
   }) => {
-    wsClient.send({
+    gameTransport.send({
       type: 'CREATE_ROOM',
       roomName: opts.roomName,
       playerName: playerName.trim() || '卡片戰士',
@@ -177,7 +224,7 @@ export const App: React.FC = () => {
   };
 
   const handleJoinRoom = (roomId: string, asSpectator = false) => {
-    wsClient.send({
+    gameTransport.send({
       type: 'JOIN_ROOM',
       roomId,
       playerName: playerName.trim() || '挑戰者',
@@ -188,14 +235,14 @@ export const App: React.FC = () => {
   };
 
   const handleLeaveRoom = () => {
-    wsClient.send({ type: 'LEAVE_ROOM' });
+    gameTransport.send({ type: 'LEAVE_ROOM' });
     setCurrentRoom(null);
     setGameState(null);
     setViewerIndex(null);
   };
 
   const handleGameAction = (action: GameAction) => {
-    wsClient.send({ type: 'GAME_ACTION', action });
+    gameTransport.send({ type: 'GAME_ACTION', action });
   };
 
   const inActiveMatch = Boolean(currentRoom && gameState);
@@ -244,7 +291,7 @@ export const App: React.FC = () => {
 
         <div className="nav-status">
           <span className={`conn-dot ${connected ? 'online' : ''}`} />
-          <span>{connected ? '聯機伺服器已連線' : '重新連線中...'}</span>
+          <span>{connLabel}</span>
         </div>
       </header>
 
@@ -261,7 +308,7 @@ export const App: React.FC = () => {
               roomCode={currentRoom.roomId}
               chatMessages={chatMessages}
               onAction={handleGameAction}
-              onSendChat={(message) => wsClient.send({ type: 'CHAT', message })}
+              onSendChat={(message) => gameTransport.send({ type: 'CHAT', message })}
               onLeaveRoom={handleLeaveRoom}
               onOpenRules={() => setShowRules(true)}
             />
@@ -282,11 +329,11 @@ export const App: React.FC = () => {
               onChangeDeckId={setSelectedDeckId}
               onCreateRoom={handleCreateRoom}
               onJoinRoom={handleJoinRoom}
-              onRefreshRooms={() => wsClient.send({ type: 'LIST_ROOMS' })}
-              onSetReady={(ready) => wsClient.send({ type: 'SET_READY', ready })}
+              onRefreshRooms={() => gameTransport.send({ type: 'LIST_ROOMS' })}
+              onSetReady={(ready) => gameTransport.send({ type: 'SET_READY', ready })}
               onLeaveRoom={handleLeaveRoom}
               onSelectRoomDeck={(deckId) =>
-                wsClient.send({
+                gameTransport.send({
                   type: 'SELECT_DECK',
                   deckId,
                   customDeck: findCustomDeck(deckId),

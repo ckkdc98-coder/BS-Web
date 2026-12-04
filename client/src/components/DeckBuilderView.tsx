@@ -12,6 +12,7 @@ import {
 } from '@bs-web/shared';
 import { CheckCircle2, Copy, Download, Plus, Save, Trash2, Upload } from 'lucide-react';
 import { CardInspector } from './CardInspector';
+import { assetUrl } from '../utils/assetUrl';
 
 interface DeckBuilderViewProps {
   cards: CardData[];
@@ -294,7 +295,7 @@ export const DeckBuilderView: React.FC<DeckBuilderViewProps> = ({
                     alt={card.name}
                     loading="lazy"
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = '/cards/back.webp';
+                      (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
                     }}
                   />
                   {cnt > 0 && (

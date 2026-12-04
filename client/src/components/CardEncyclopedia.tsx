@@ -9,6 +9,7 @@ import {
 } from '@bs-web/shared';
 import { Sparkles } from 'lucide-react';
 import { CardInspector } from './CardInspector';
+import { assetUrl } from '../utils/assetUrl';
 
 interface CardEncyclopediaProps {
   cards: CardData[];
@@ -130,7 +131,7 @@ export const CardEncyclopedia: React.FC<CardEncyclopediaProps> = ({ cards, sets 
                   alt={card.name}
                   loading="lazy"
                   onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = '/cards/back.webp';
+                    (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
                   }}
                 />
                 <div className="catalog-card-meta">

@@ -32,6 +32,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { CardInspector } from './CardInspector';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ChatMessage {
   sender: string;
@@ -205,7 +206,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
           alt={card.name}
           className="field-unit-img"
           onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = '/cards/back.webp';
+            (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
           }}
         />
         <div className="unit-overlay-top">
@@ -885,7 +886,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                     src={card.image}
                     alt={card.name}
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = '/cards/back.webp';
+                      (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
                     }}
                   />
                   <span

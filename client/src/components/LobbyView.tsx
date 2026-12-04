@@ -18,6 +18,7 @@ import {
   Swords,
   Users,
 } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface LobbyViewProps {
   connected: boolean;
@@ -198,9 +199,9 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
           </div>
         </div>
         <div className="hero-showcase" aria-hidden="true">
-          <img src="/cards/BS10/BS10-X01.webp" alt="幻羅星龍蓋亞・阿修羅" className="showcase-card" />
-          <img src="/cards/BS13/BS13-X01.webp" alt="光龍騎神射手座・阿波羅龍" className="showcase-card" />
-          <img src="/cards/BS12/BS12-X01.webp" alt="獅機龍神強襲弗姆・雷歐" className="showcase-card" />
+          <img src={assetUrl('/cards/BS10/BS10-X01.webp')} alt="幻羅星龍蓋亞・阿修羅" className="showcase-card" />
+          <img src={assetUrl('/cards/BS13/BS13-X01.webp')} alt="光龍騎神射手座・阿波羅龍" className="showcase-card" />
+          <img src={assetUrl('/cards/BS12/BS12-X01.webp')} alt="獅機龍神強襲弗姆・雷歐" className="showcase-card" />
         </div>
       </section>
 

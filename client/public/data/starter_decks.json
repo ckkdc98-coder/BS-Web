@@ -1,0 +1,480 @@
+[
+  {
+    "id": "deck_zodiac_red",
+    "name": "太陽星龍・馬神彈合體龍",
+    "archetype": "星龍・光導・超覺醒",
+    "primaryColor": "red",
+    "description": "以「光龍騎神射手座・阿波羅龍」、「太陽龍齊格・阿波羅龍」、「幻羅星龍蓋亞・阿修羅」與「砲龍巴爾・甘納」為核心的星座編王道紅屬性合體牌組。",
+    "cards": [
+      {
+        "cardId": "SD03-001",
+        "count": 2
+      },
+      {
+        "cardId": "BS09-001",
+        "count": 3
+      },
+      {
+        "cardId": "BS11-002",
+        "count": 3
+      },
+      {
+        "cardId": "BS13-002",
+        "count": 3
+      },
+      {
+        "cardId": "BS09-004",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-061",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-003",
+        "count": 3
+      },
+      {
+        "cardId": "SD03-011",
+        "count": 2
+      },
+      {
+        "cardId": "BS01-120",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-062",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-081",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-006",
+        "count": 1
+      },
+      {
+        "cardId": "BS12-049",
+        "count": 2
+      },
+      {
+        "cardId": "SD03-012",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-X01",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-X01",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-X01",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "deck_zodiac_purple",
+    "name": "冥府暗黑・天蠍蛇皇",
+    "archetype": "冥主・呪擊・能量移除",
+    "primaryColor": "purple",
+    "description": "運用紫屬性精準移除對手能量與【呪擊】威懾，搭配「滅神星龍暗黑弗姆・諾瓦」、「蛇皇神帝阿斯克勒庇俄斯」與「天蠍神騎史柯皮・史佩亞」掌控戰局。",
+    "cards": [
+      {
+        "cardId": "BS11-010",
+        "count": 3
+      },
+      {
+        "cardId": "BS09-013",
+        "count": 3
+      },
+      {
+        "cardId": "BS09-X36",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-014",
+        "count": 3
+      },
+      {
+        "cardId": "BS13-011",
+        "count": 3
+      },
+      {
+        "cardId": "BS09-014",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-016",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-013",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-013",
+        "count": 1
+      },
+      {
+        "cardId": "BS09-016",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-066",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-052",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-052",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-X02",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-X02",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-X02",
+        "count": 2
+      },
+      {
+        "cardId": "BS09-X40",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-X02",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "deck_zodiac_green",
+    "name": "疾風暴風・白羊劍王獸",
+    "archetype": "暴風・神速・能量加速",
+    "primaryColor": "green",
+    "description": "高速累積能量並利用【暴風】橫置對手防線，透過【神速】奇襲與「白羊樹神賽菲羅・阿利斯」、「劍王獸白牙狼」一舉突破生命值。",
+    "cards": [
+      {
+        "cardId": "BS13-017",
+        "count": 3
+      },
+      {
+        "cardId": "BS11-017",
+        "count": 3
+      },
+      {
+        "cardId": "BS11-018",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-085",
+        "count": 1
+      },
+      {
+        "cardId": "BS12-019",
+        "count": 3
+      },
+      {
+        "cardId": "BS13-019",
+        "count": 3
+      },
+      {
+        "cardId": "BS09-022",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-026",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-054",
+        "count": 2
+      },
+      {
+        "cardId": "BS09-025",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-069",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-054",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-021",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-023",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-X03",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-X03",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-X03",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-X03",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "deck_zodiac_white",
+    "name": "月光機神・獅機武裝陣",
+    "archetype": "裝甲・重裝甲・回手防禦",
+    "primaryColor": "white",
+    "description": "以【裝甲／重裝甲】構築鋼鐵防線，結合「月光龍強襲・齊格弗姆」、「獅機龍神強襲弗姆・雷歐」、「寶瓶神機水瓶座・埃利希昂」穩紮穩打反攻。",
+    "cards": [
+      {
+        "cardId": "BS12-025",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-032",
+        "count": 3
+      },
+      {
+        "cardId": "BS11-026",
+        "count": 3
+      },
+      {
+        "cardId": "BS13-026",
+        "count": 3
+      },
+      {
+        "cardId": "BS12-027",
+        "count": 3
+      },
+      {
+        "cardId": "BS01-144",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-034",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-029",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-055",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-028",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-072",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-056",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-030",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-X04",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-X04",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-X01",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-X04",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "deck_zodiac_yellow",
+    "name": "光導天靈・戰神雙子聖命",
+    "archetype": "聖命・天靈・魔法連攜",
+    "primaryColor": "yellow",
+    "description": "以【聖命】回復生命值與魔法連動取勝，集結「戰神乙女維爾潔」、「魔導雙神傑米奈茲」、「雙魚賊神加萊昂」展現華麗戰術。",
+    "cards": [
+      {
+        "cardId": "BS10-041",
+        "count": 3
+      },
+      {
+        "cardId": "BS09-037",
+        "count": 3
+      },
+      {
+        "cardId": "BS11-033",
+        "count": 3
+      },
+      {
+        "cardId": "BS12-033",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-042",
+        "count": 3
+      },
+      {
+        "cardId": "BS12-057",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-X05",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-073",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-037",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-070",
+        "count": 1
+      },
+      {
+        "cardId": "BS09-042",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-046",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-047",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-039",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-058",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-X05",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-X05",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-X05",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "deck_zodiac_blue",
+    "name": "天秤巨神・粉砕強襲艦隊",
+    "archetype": "粉砕・強襲・牌組破壞",
+    "primaryColor": "blue",
+    "description": "靠【粉砕】高速削弱對手牌組並以【強襲】搭配核心卡發動連續攻擊，由「天秤造神利布拉・戈雷姆」、「蒼穹霸王卡恩・沃爾夫」主宰戰場。",
+    "cards": [
+      {
+        "cardId": "BS09-046",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-051",
+        "count": 3
+      },
+      {
+        "cardId": "BS11-041",
+        "count": 3
+      },
+      {
+        "cardId": "BS11-042",
+        "count": 3
+      },
+      {
+        "cardId": "BS11-043",
+        "count": 3
+      },
+      {
+        "cardId": "BS10-054",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-044",
+        "count": 2
+      },
+      {
+        "cardId": "BS09-052",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-078",
+        "count": 2
+      },
+      {
+        "cardId": "BS10-X06",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-046",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-060",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-046",
+        "count": 1
+      },
+      {
+        "cardId": "BS12-060",
+        "count": 2
+      },
+      {
+        "cardId": "BS12-X06",
+        "count": 2
+      },
+      {
+        "cardId": "BS13-X06",
+        "count": 2
+      },
+      {
+        "cardId": "BS04-X16",
+        "count": 2
+      },
+      {
+        "cardId": "BS11-X06",
+        "count": 2
+      }
+    ]
+  }
+]
