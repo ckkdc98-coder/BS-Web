@@ -3,16 +3,26 @@ import {
   calculateActualCost,
   calculateReductionDetail,
   canBraveCombine,
+  canServeAsAscensionTribute,
+  canSuperAwakenFromReserve,
   COLOR_LABELS_ZH,
+  getAttachedBraves,
   getAwakenType,
+  getDesignatedAttackFilter,
   getFieldSymbols,
   getMagicTimings,
+  getMaxBraveCount,
   getNexusLevel,
   getUnitBP,
+  getUnitColors,
   getUnitKeywords,
   getUnitLevel,
   getUnitSymbols,
+  hasArmorAgainst,
+  hasCoreRemovalImmunity,
+  isFlashEffectForbiddenInMainStep,
   isSwiftCard,
+  parseAscensionRequirement,
   PHASE_LABELS_ZH,
   type CardCatalog,
   type CardColor,
@@ -26,7 +36,9 @@ import {
 } from '@bs-web/shared';
 import {
   BookOpen,
+  Crosshair,
   Flag,
+  Layers,
   LogOut,
   MessageSquare,
   Send,
@@ -34,6 +46,7 @@ import {
   Sparkles,
   Swords,
   Wrench,
+  X,
 } from 'lucide-react';
 import { CardInspector } from './CardInspector';
 import { assetUrl } from '../utils/assetUrl';
@@ -103,6 +116,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
   const [sidebarTab, setSidebarTab] = useState<'log' | 'manual' | 'chat'>('log');
   const [chatInput, setChatInput] = useState('');
   const [manualTargetPlayer, setManualTargetPlayer] = useState<PlayerIndex>(viewerIdx);
+  const [trashViewerOwner, setTrashViewerOwner] = useState<PlayerIndex | null>(null);
 
   const selectedHandInst = useMemo(
     () => me.hand.find((h) => h.uid === selectedHandUid) ?? null,
@@ -134,7 +148,6 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     [myFieldSymbols]
   );
 
-  // Helper: exact bipartite cost reduction
   const actualCostOf = (card: CardData, p: MaskedPlayerState) =>
     calculateActualCost(card, p, catalog);
 
@@ -143,26 +156,66 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     [selectedHandCard, me, catalog]
   );
 
-  // Determine prompt text for the central Battle Banner
+  const selectedHandAscension = useMemo(
+    () => (selectedHandCard ? parseAscensionRequirement(selectedHandCard) : null),
+    [selectedHandCard]
+  );
+
+  const eligibleAscensionUnits = useMemo(() => {
+    if (!selectedHandAscension) return [];
+    return me.field.filter((u) => canServeAsAscensionTribute(u, selectedHandAscension, catalog));
+  }, [selectedHandAscension, me.field, catalog]);
+
+  const hasDesignatedAttackerReady = useMemo(() => {
+    if (!isMyTurn || state.phase !== 'attack' || state.battle.subStep !== 'idle') return false;
+    return me.field.some((u) => !u.exhausted && getDesignatedAttackFilter(u, me, catalog) !== null);
+  }, [isMyTurn, state.phase, state.battle.subStep, me, catalog]);
+
+  // 當我方點選對手場地靈魂卡時，計算可對其發動「指定攻擊」的我方回復靈魂卡
+  const myDesignatedAttackersForSelectedOpp = useMemo(() => {
+    if (
+      !isMyTurn ||
+      state.phase !== 'attack' ||
+      state.battle.subStep !== 'idle' ||
+      !selectedFieldUnit ||
+      selectedUnit?.owner !== oppIdx
+    ) {
+      return [];
+    }
+    return me.field.filter((u) => {
+      if (u.exhausted) return false;
+      const f = getDesignatedAttackFilter(u, me, catalog);
+      if (!f || !f(selectedFieldUnit)) return false;
+      return !hasArmorAgainst(selectedFieldUnit, getUnitColors(u, catalog), catalog, opp);
+    });
+  }, [isMyTurn, state.phase, state.battle.subStep, selectedFieldUnit, selectedUnit, oppIdx, me, opp, catalog]);
+
   const bannerPrompt = useMemo(() => {
     if (state.winner !== null) {
       return `對戰結束！勝者：${state.players[state.winner].name}（${state.winReason ?? ''}）`;
     }
     if (state.phase === 'mulligan') {
-      return me.mulliganDone
-        ? '您已完成起始調度，正等待對手決定...'
-        : '起始調度階段：請決定保留起始 4 張手牌，或洗回重抽 1 次！';
+      if (me.mulliganDone) {
+        return '您已完成起始調度，正等待對手決定...';
+      }
+      if (viewerIdx !== state.firstPlayer && !state.players[state.firstPlayer].mulliganDone) {
+        return `起始調度階段：等待先攻玩家（${state.players[state.firstPlayer].name}）優先決定是否重抽...`;
+      }
+      return '起始調度階段：請決定保留起始 4 張手牌，或洗回重抽 1 次！';
     }
     if (state.phase === 'main') {
       return isMyTurn
-        ? '主要階段：點擊手牌召喚／合體／配置，或點擊場地靈魂調整能量；完成後進入攻擊階段。'
+        ? '主要階段：點擊手牌召喚／合體／配置／發動魔法，或點擊場地靈魂調整能量；完成後進入攻擊階段。'
         : `對手（${state.players[state.activePlayer].name}）的主要階段...`;
     }
     if (state.phase === 'attack') {
       if (state.battle.subStep === 'idle') {
-        return isMyTurn
-          ? '攻擊階段：點擊我方「回復狀態」的靈魂卡宣告攻擊，或結束回合。'
-          : `對手（${state.players[state.activePlayer].name}）正在選擇攻擊靈魂卡...`;
+        if (!isMyTurn) {
+          return `對手（${state.players[state.activePlayer].name}）正在選擇攻擊靈魂卡...`;
+        }
+        return hasDesignatedAttackerReady
+          ? '攻擊階段：點擊我方回復靈魂直接攻擊；或先點選對手靈魂卡發動【指定攻擊】！'
+          : '攻擊階段：點擊我方「回復狀態」的靈魂卡宣告攻擊，或結束回合。';
       }
       if (state.battle.subStep === 'flash1' || state.battle.subStep === 'flash2') {
         const num = state.battle.subStep === 'flash1' ? '第 1 次' : '第 2 次';
@@ -180,14 +233,14 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
       }
     }
     return `${PHASE_LABELS_ZH[state.phase]}`;
-  }, [state, me.mulliganDone, isMyTurn, isMyFlash, isMyBlock]);
+  }, [state, me.mulliganDone, viewerIdx, isMyTurn, isMyFlash, isMyBlock, hasDesignatedAttackerReady]);
 
   const handleFieldUnitClick = (owner: PlayerIndex, unit: FieldUnit) => {
     const card = catalog[unit.cardId];
     if (card) setInspectedCard(card);
     setSelectedUnit({ owner, uid: unit.uid });
 
-    // 攻擊階段直接點我方回復靈魂宣告攻擊
+    // 攻擊階段直接點我方回復靈魂宣告一般攻擊
     if (
       owner === viewerIdx &&
       isMyTurn &&
@@ -212,10 +265,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     const lv = getUnitLevel(unit, catalog);
     const bp = unitBpOf(unit, owner);
     const baseRowBp = card.levels.find((l) => l.lv === lv)?.bp ?? 0;
-    const braveBp = unit.brave ? catalog[unit.brave.cardId]?.braveBp ?? 0 : 0;
+    const attachedBraves = getAttachedBraves(unit);
+    const braveBp = attachedBraves.reduce((sum, b) => sum + (catalog[b.cardId]?.braveBp ?? 0), 0);
     const isBoosted = bp > baseRowBp + braveBp;
-    const syms = getUnitSymbols(unit, catalog);
-    const braveCard = unit.brave ? catalog[unit.brave.cardId] : null;
+    const syms = getUnitSymbols(unit, catalog, state.players[owner]);
     const isAttacker = state.battle.attackerUid === unit.uid;
     const isBlocker = state.battle.blockerUid === unit.uid;
     const isSel = selectedUnit?.owner === owner && selectedUnit?.uid === unit.uid;
@@ -245,16 +298,19 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
             {unit.cores}
           </span>
         </div>
-        {braveCard && (
+        {attachedBraves.length > 0 && (
           <div
             className="brave-underlay"
-            title={`合體：${braveCard.name} (+${braveCard.braveBp ?? 0})`}
+            title={attachedBraves
+              .map((b) => `${catalog[b.cardId]?.name ?? b.cardId} (+${catalog[b.cardId]?.braveBp ?? 0})`)
+              .join(' ＋ ')}
             onClick={(e) => {
               e.stopPropagation();
-              setInspectedCard(braveCard);
+              const bCard = catalog[attachedBraves[0].cardId];
+              if (bCard) setInspectedCard(bCard);
             }}
           >
-            合體+{braveCard.braveBp ?? 0}
+            {attachedBraves.length > 1 ? `雙合體+${braveBp}` : `合體+${braveBp}`}
           </div>
         )}
         <div className="unit-bp-bar">
@@ -262,24 +318,32 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
             {bp}
           </span>
           <span style={{ color: 'var(--gold-bright)', fontSize: 10 }}>
-            {'◆'.repeat(Math.min(3, syms))}
+            {'◆'.repeat(Math.min(4, syms))}
           </span>
         </div>
       </div>
     );
   };
 
-  // Eligible Brave targets on my field when a Brave hand card is selected
   const braveTargetsForHand = useMemo(() => {
     if (!selectedHandCard || selectedHandCard.category !== 'brave') return [];
     return me.field.filter((u) => canBraveCombine(selectedHandCard, u, catalog).ok);
   }, [selectedHandCard, me.field, catalog]);
 
-  // Eligible Awaken sources when my selected unit has Awaken / Super Awaken in Flash (includes Nexus-granted Awaken!)
   const awakenType =
     selectedFieldUnit && selectedUnit?.owner === viewerIdx
       ? getAwakenType(selectedFieldUnit, catalog, me)
       : null;
+
+  const allowReserveSuperAwaken = useMemo(
+    () => awakenType === 'super' && canSuperAwakenFromReserve(me, catalog),
+    [awakenType, me, catalog]
+  );
+
+  const selectedUnitCoreLocked = useMemo(
+    () => (selectedFieldUnit ? hasCoreRemovalImmunity(selectedFieldUnit, catalog) : false),
+    [selectedFieldUnit, catalog]
+  );
 
   const myBraveOnFieldTargets = useMemo(() => {
     if (!selectedFieldUnit || selectedUnit?.owner !== viewerIdx) return [];
@@ -291,17 +355,23 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
   }, [selectedFieldUnit, selectedUnit, viewerIdx, me.field, catalog]);
 
   const mySwapTargets = useMemo(() => {
-    if (!selectedFieldUnit || selectedUnit?.owner !== viewerIdx || !selectedFieldUnit.brave)
+    const attached = selectedFieldUnit ? getAttachedBraves(selectedFieldUnit) : [];
+    if (!selectedFieldUnit || selectedUnit?.owner !== viewerIdx || attached.length === 0)
       return [];
-    const bCard = catalog[selectedFieldUnit.brave.cardId];
+    const bCard = catalog[attached[0].cardId];
     if (!bCard) return [];
     return me.field.filter(
       (u) =>
         u.uid !== selectedFieldUnit.uid &&
-        !u.brave &&
+        getAttachedBraves(u).length < getMaxBraveCount(u, catalog) &&
         canBraveCombine(bCard, u, catalog).ok
     );
   }, [selectedFieldUnit, selectedUnit, viewerIdx, me.field, catalog]);
+
+  const waitingForFirstPlayerMulligan =
+    state.phase === 'mulligan' &&
+    viewerIdx !== state.firstPlayer &&
+    !state.players[state.firstPlayer].mulliganDone;
 
   return (
     <div className="arena-layout">
@@ -366,7 +436,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
             </span>
             <span className="stat-chip">手牌 {opp.handCount}</span>
             <span className="stat-chip">牌組 {opp.deckCount}</span>
-            <span className="stat-chip">廢棄區 {opp.trash.length}</span>
+            <button
+              type="button"
+              className="stat-chip"
+              style={{ cursor: 'pointer', border: '1px solid var(--border-strong)', background: 'transparent', color: 'inherit' }}
+              title="點擊檢視對手廢棄區公開卡牌"
+              onClick={() => setTrashViewerOwner(oppIdx)}
+            >
+              <Layers size={11} /> 廢棄區 {opp.trash.length}
+            </button>
           </div>
         </div>
 
@@ -384,7 +462,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                     onMouseEnter={() => setInspectedCard(c)}
                     onClick={() => setInspectedCard(c)}
                   >
-                    <img src={c.image} alt={c.name} />
+                    <img
+                      src={c.image}
+                      alt={c.name}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
+                      }}
+                    />
                     <div>
                       <div style={{ fontWeight: 700 }}>{c.name}</div>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
@@ -461,7 +545,54 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
           </div>
         </div>
 
-        {/* Selected Field Unit Contextual Actions Bar */}
+        {/* Selected Opponent Unit Contextual Bar (for Designated Attack!) */}
+        {!isSpectator &&
+          selectedFieldUnit &&
+          selectedUnit?.owner === oppIdx &&
+          myDesignatedAttackersForSelectedOpp.length > 0 && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 8,
+                padding: '7px 12px',
+                borderRadius: 8,
+                background: 'rgba(55, 24, 30, 0.92)',
+                border: '1px solid var(--gold)',
+                flexWrap: 'wrap',
+                fontSize: 12,
+              }}
+            >
+              <div>
+                <strong>目標對手：{catalog[selectedFieldUnit.cardId]?.name}</strong>
+                <span style={{ color: 'var(--text-secondary)', marginLeft: 8 }}>
+                  BP {unitBpOf(selectedFieldUnit, oppIdx)}｜{selectedFieldUnit.exhausted ? '疲勞狀態' : '回復狀態'}
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {myDesignatedAttackersForSelectedOpp.map((atk) => (
+                  <button
+                    key={atk.uid}
+                    type="button"
+                    className="btn btn-xs btn-primary"
+                    onClick={() => {
+                      onAction({
+                        type: 'DECLARE_ATTACK',
+                        attackerUid: atk.uid,
+                        designatedTargetUid: selectedFieldUnit.uid,
+                      });
+                      setSelectedUnit(null);
+                    }}
+                  >
+                    <Crosshair size={12} /> 以「{catalog[atk.cardId]?.name}」指定攻擊此目標！
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+        {/* Selected My Field Unit Contextual Actions Bar */}
         {!isSpectator && selectedFieldUnit && selectedUnit?.owner === viewerIdx && (
           <div
             style={{
@@ -491,6 +622,11 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                     .join('')}
                 </span>
               )}
+              {selectedUnitCoreLocked && (
+                <span style={{ marginLeft: 8, color: 'var(--gold-bright)' }}>
+                  （能量移除免疫生效中）
+                </span>
+              )}
             </div>
 
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -515,7 +651,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                   <button
                     type="button"
                     className="btn btn-xs"
-                    disabled={selectedFieldUnit.cores < 1}
+                    disabled={selectedFieldUnit.cores < 1 || selectedUnitCoreLocked}
+                    title={selectedUnitCoreLocked ? '此靈魂卡持有「無法移除能量」效果' : undefined}
                     onClick={() =>
                       onAction({
                         type: 'MOVE_CORE',
@@ -544,22 +681,23 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                       合體至「{catalog[t.cardId]?.name}」
                     </button>
                   ))}
-                  {selectedFieldUnit.brave && (
+                  {getAttachedBraves(selectedFieldUnit).map((b) => (
                     <button
+                      key={b.uid}
                       type="button"
                       className="btn btn-xs"
                       onClick={() =>
                         onAction({
                           type: 'BRAVE_SEPARATE',
                           unitUid: selectedFieldUnit.uid,
-                          coresForBrave:
-                            catalog[selectedFieldUnit.brave!.cardId]?.levels[0]?.core ?? 1,
+                          braveUid: b.uid,
+                          coresForBrave: catalog[b.cardId]?.levels[0]?.core ?? 1,
                         })
                       }
                     >
-                      分離合體卡
+                      分離「{catalog[b.cardId]?.name}」
                     </button>
-                  )}
+                  ))}
                   {mySwapTargets.map((t) => (
                     <button
                       key={t.uid}
@@ -581,26 +719,69 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
 
               {isMyFlash && awakenType && (
                 <>
+                  {allowReserveSuperAwaken && me.reserve > 0 && (
+                    <button
+                      type="button"
+                      className="btn btn-xs btn-primary"
+                      onClick={() =>
+                        onAction({
+                          type: 'FLASH_AWAKEN',
+                          targetUnitUid: selectedFieldUnit.uid,
+                          fromReserve: true,
+                          amount: 1,
+                          moveSoulCore: useSoulCore,
+                        })
+                      }
+                    >
+                      <Sparkles size={11} /> 【超覺醒】從預備區移 1 能量
+                    </button>
+                  )}
                   {me.field
-                    .filter((u) => u.uid !== selectedFieldUnit.uid && u.cores > 0)
-                    .map((src) => (
-                      <button
-                        key={src.uid}
-                        type="button"
-                        className="btn btn-xs btn-primary"
-                        onClick={() =>
-                          onAction({
-                            type: 'FLASH_AWAKEN',
-                            targetUnitUid: selectedFieldUnit.uid,
-                            sourceUnitUid: src.uid,
-                            amount: 1,
-                          })
-                        }
-                      >
-                        <Sparkles size={11} /> 【{awakenType === 'super' ? '超覺醒' : '覺醒'}】從「
-                        {catalog[src.cardId]?.name}」移 1 能量
-                      </button>
-                    ))}
+                    .filter(
+                      (u) =>
+                        u.uid !== selectedFieldUnit.uid &&
+                        u.cores > 0 &&
+                        !hasCoreRemovalImmunity(u, catalog)
+                    )
+                    .map((src) => {
+                      const lv1 = catalog[src.cardId]?.levels[0]?.core ?? 1;
+                      const spare = Math.max(0, src.cores - lv1);
+                      return (
+                        <React.Fragment key={src.uid}>
+                          <button
+                            type="button"
+                            className="btn btn-xs btn-primary"
+                            onClick={() =>
+                              onAction({
+                                type: 'FLASH_AWAKEN',
+                                targetUnitUid: selectedFieldUnit.uid,
+                                sourceUnitUid: src.uid,
+                                amount: 1,
+                              })
+                            }
+                          >
+                            <Sparkles size={11} /> 【{awakenType === 'super' ? '超覺醒' : '覺醒'}】從「
+                            {catalog[src.cardId]?.name}」移 1 能量
+                          </button>
+                          {spare >= 2 && (
+                            <button
+                              type="button"
+                              className="btn btn-xs"
+                              onClick={() =>
+                                onAction({
+                                  type: 'FLASH_AWAKEN',
+                                  targetUnitUid: selectedFieldUnit.uid,
+                                  sourceUnitUid: src.uid,
+                                  amount: spare,
+                                })
+                              }
+                            >
+                              從「{catalog[src.cardId]?.name}」移多餘 {spare} 能量
+                            </button>
+                          )}
+                        </React.Fragment>
+                      );
+                    })}
                 </>
               )}
             </div>
@@ -630,7 +811,13 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                     onMouseEnter={() => setInspectedCard(c)}
                     onClick={() => setInspectedCard(c)}
                   >
-                    <img src={c.image} alt={c.name} />
+                    <img
+                      src={c.image}
+                      alt={c.name}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
+                      }}
+                    />
                     <div>
                       <div style={{ fontWeight: 700 }}>{c.name}</div>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
@@ -650,6 +837,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                               from: { zone: 'reserve' },
                               to: { zone: 'nexus', uid: n.uid },
                               amount: 1,
+                              moveSoulCore: useSoulCore,
                             });
                           }}
                         >
@@ -666,6 +854,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                               from: { zone: 'nexus', uid: n.uid },
                               to: { zone: 'reserve' },
                               amount: 1,
+                              moveSoulCore: useSoulCore,
                             });
                           }}
                         >
@@ -721,7 +910,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
               </span>
             )}
             <span className="stat-chip">牌組 {me.deckCount}</span>
-            <span className="stat-chip">廢棄區 {me.trash.length}</span>
+            <button
+              type="button"
+              className="stat-chip"
+              style={{ cursor: 'pointer', border: '1px solid var(--border-strong)', background: 'transparent', color: 'inherit' }}
+              title="點擊檢視我方廢棄區卡牌"
+              onClick={() => setTrashViewerOwner(viewerIdx)}
+            >
+              <Layers size={11} /> 廢棄區 {me.trash.length}
+            </button>
           </div>
         </div>
 
@@ -747,30 +944,67 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                 原費 {selectedHandReduction.baseCost} − 減輕 {selectedHandReduction.reducedBy} ＝ 實付{' '}
                 {selectedHandReduction.actualCost}
               </span>
+              {selectedHandAscension && (
+                <span style={{ color: '#ffb37e', marginLeft: 8 }}>
+                  需{selectedHandAscension.raw}
+                </span>
+              )}
               {selectedFieldUnit && (
                 <span style={{ color: 'var(--text-secondary)', marginLeft: 8 }}>
-                  已選目標：{catalog[selectedFieldUnit.cardId]?.name}
+                  已選效果目標：{catalog[selectedFieldUnit.cardId]?.name}
                 </span>
               )}
             </div>
 
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {isMyTurn && state.phase === 'main' && selectedHandCard.category === 'spirit' && (
-                <button
-                  type="button"
-                  className="btn btn-primary btn-xs"
-                  onClick={() => {
-                    onAction({
-                      type: 'SUMMON_SPIRIT',
-                      handUid: selectedHandInst.uid,
-                      initialCores: selectedHandCard.levels[0]?.core ?? 1,
-                      useSoulCore,
-                    });
-                    setSelectedHandUid(null);
-                  }}
-                >
-                  召喚靈魂卡（放 {selectedHandCard.levels[0]?.core ?? 1} 能量）
-                </button>
+                selectedHandAscension ? (
+                  eligibleAscensionUnits.length === 0 ? (
+                    <span style={{ color: '#ff8a8a', fontSize: 11 }}>
+                      場上尚無符合{selectedHandAscension.raw}條件的靈魂卡
+                    </span>
+                  ) : (
+                    eligibleAscensionUnits.map((trib) => (
+                      <button
+                        key={trib.uid}
+                        type="button"
+                        className="btn btn-primary btn-xs"
+                        onClick={() => {
+                          onAction({
+                            type: 'SUMMON_SPIRIT',
+                            handUid: selectedHandInst.uid,
+                            initialCores: selectedHandCard.levels[0]?.core ?? 1,
+                            useSoulCore,
+                            ascensionUnitUid: trib.uid,
+                            effectTargetUid: selectedUnit?.uid,
+                            effectTargetOwner: selectedUnit?.owner,
+                          });
+                          setSelectedHandUid(null);
+                        }}
+                      >
+                        轉召「{catalog[trib.cardId]?.name}」並召喚
+                      </button>
+                    ))
+                  )
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-xs"
+                    onClick={() => {
+                      onAction({
+                        type: 'SUMMON_SPIRIT',
+                        handUid: selectedHandInst.uid,
+                        initialCores: selectedHandCard.levels[0]?.core ?? 1,
+                        useSoulCore,
+                        effectTargetUid: selectedUnit?.uid,
+                        effectTargetOwner: selectedUnit?.owner,
+                      });
+                      setSelectedHandUid(null);
+                    }}
+                  >
+                    召喚靈魂卡（放 {selectedHandCard.levels[0]?.core ?? 1} 能量）
+                  </button>
+                )
               )}
 
               {isMyTurn && state.phase === 'main' && selectedHandCard.category === 'brave' && (
@@ -784,6 +1018,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                         handUid: selectedHandInst.uid,
                         initialCores: selectedHandCard.levels[0]?.core ?? 1,
                         useSoulCore,
+                        effectTargetUid: selectedUnit?.uid,
+                        effectTargetOwner: selectedUnit?.owner,
                       });
                       setSelectedHandUid(null);
                     }}
@@ -801,6 +1037,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                           handUid: selectedHandInst.uid,
                           initialCores: 0,
                           targetUnitUid: t.uid,
+                          effectTargetUid: selectedUnit?.uid,
+                          effectTargetOwner: selectedUnit?.owner,
                         });
                         setSelectedHandUid(null);
                       }}
@@ -828,27 +1066,54 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                 </button>
               )}
 
+              {/* 主要階段魔法卡：支援雙時機（[メイン] 與 [フラッシュ]）自由擇一發動！ */}
               {isMyTurn &&
                 state.phase === 'main' &&
-                selectedHandCard.category === 'magic' && (
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-xs"
-                    onClick={() => {
-                      const timings = getMagicTimings(selectedHandCard);
-                      onAction({
-                        type: 'PLAY_MAGIC',
-                        handUid: selectedHandInst.uid,
-                        timing: timings.hasMain ? 'main' : 'flash',
-                        targetUid: selectedUnit?.uid,
-                        targetOwner: selectedUnit?.owner,
-                      });
-                      setSelectedHandUid(null);
-                    }}
-                  >
-                    發動魔法卡
-                  </button>
-                )}
+                selectedHandCard.category === 'magic' && (() => {
+                  const timings = getMagicTimings(selectedHandCard);
+                  const canFlashInMain =
+                    timings.hasFlash && !isFlashEffectForbiddenInMainStep(selectedHandCard);
+                  return (
+                    <>
+                      {timings.hasMain && (
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-xs"
+                          onClick={() => {
+                            onAction({
+                              type: 'PLAY_MAGIC',
+                              handUid: selectedHandInst.uid,
+                              timing: 'main',
+                              targetUid: selectedUnit?.uid,
+                              targetOwner: selectedUnit?.owner,
+                            });
+                            setSelectedHandUid(null);
+                          }}
+                        >
+                          發動【主要】效果
+                        </button>
+                      )}
+                      {canFlashInMain && (
+                        <button
+                          type="button"
+                          className={timings.hasMain ? 'btn btn-xs' : 'btn btn-primary btn-xs'}
+                          onClick={() => {
+                            onAction({
+                              type: 'PLAY_MAGIC',
+                              handUid: selectedHandInst.uid,
+                              timing: 'flash',
+                              targetUid: selectedUnit?.uid,
+                              targetOwner: selectedUnit?.owner,
+                            });
+                            setSelectedHandUid(null);
+                          }}
+                        >
+                          發動【靈動】效果
+                        </button>
+                      )}
+                    </>
+                  );
+                })()}
 
               {isMyFlash &&
                 selectedHandCard.category === 'magic' &&
@@ -881,6 +1146,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                       handUid: selectedHandInst.uid,
                       initialCores: selectedHandCard.levels[0]?.core ?? 1,
                       useSoulCore,
+                      effectTargetUid: selectedUnit?.uid,
+                      effectTargetOwner: selectedUnit?.owner,
                     });
                     setSelectedHandUid(null);
                   }}
@@ -1220,13 +1487,78 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
         </div>
       </aside>
 
-      {/* Mulligan Modal */}
+      {/* Trash Pile Viewer Modal */}
+      {trashViewerOwner !== null && (
+        <div className="modal-backdrop" onClick={() => setTrashViewerOwner(null)}>
+          <div
+            className="modal-card"
+            style={{ maxWidth: 680, maxHeight: '80vh', display: 'flex', flexDirection: 'column' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <h2 style={{ margin: 0, fontSize: 18 }}>
+                {state.players[trashViewerOwner].name} 的廢棄區（共{' '}
+                {state.players[trashViewerOwner].trash.length} 張）
+              </h2>
+              <button type="button" className="btn btn-xs" onClick={() => setTrashViewerOwner(null)}>
+                <X size={14} /> 關閉
+              </button>
+            </div>
+            {state.players[trashViewerOwner].trash.length === 0 ? (
+              <div style={{ color: 'var(--text-muted)', padding: '28px 0', textAlign: 'center' }}>
+                目前廢棄區沒有卡牌
+              </div>
+            ) : (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(105px, 1fr))',
+                  gap: 10,
+                  overflowY: 'auto',
+                  paddingRight: 4,
+                }}
+              >
+                {state.players[trashViewerOwner].trash.map((inst) => {
+                  const c = catalog[inst.cardId];
+                  if (!c) return null;
+                  return (
+                    <div
+                      key={inst.uid}
+                      style={{ cursor: 'pointer', textAlign: 'center' }}
+                      onMouseEnter={() => setInspectedCard(c)}
+                      onClick={() => {
+                        setInspectedCard(c);
+                        setTrashViewerOwner(null);
+                      }}
+                    >
+                      <img
+                        src={c.image}
+                        alt={c.name}
+                        style={{ width: '100%', borderRadius: 6, border: '1px solid var(--border-strong)' }}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
+                        }}
+                      />
+                      <div style={{ fontSize: 11, fontWeight: 700, marginTop: 3 }}>{c.name}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Mulligan Modal (Enforcing Eternal Ver.17.0 P.10 First Player -> Second Player order!) */}
       {!isSpectator && state.phase === 'mulligan' && !me.mulliganDone && (
         <div className="modal-backdrop">
           <div className="modal-card" style={{ maxWidth: 640, textAlign: 'center' }}>
             <h2 style={{ margin: '0 0 6px', fontSize: 20 }}>起始手牌調度（Eternal Ver.17.0）</h2>
             <p style={{ margin: '0 0 18px', fontSize: 13, color: 'var(--text-secondary)' }}>
-              先攻玩家：<strong>{state.players[state.firstPlayer].name}</strong>。您可以選擇保留這 4 張起始手牌，或全部洗回牌組重抽 4 張（僅限 1 次）。
+              先攻玩家：<strong>{state.players[state.firstPlayer].name}</strong>。
+              {waitingForFirstPlayerMulligan
+                ? ' 依官方規則請先等待先攻玩家決定是否重抽手牌...'
+                : ' 您可以選擇保留這 4 張起始手牌，或全部洗回牌組重抽 4 張（僅限 1 次）。'}
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
               {me.hand.map((inst) => {
@@ -1238,6 +1570,9 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                       src={c.image}
                       alt={c.name}
                       style={{ width: '100%', borderRadius: 7, border: '1px solid var(--border-strong)' }}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = assetUrl('/cards/back.webp');
+                      }}
                     />
                     <div style={{ fontSize: 11, fontWeight: 700, marginTop: 4 }}>{c.name}</div>
                     <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>費用 {c.cost}</div>
@@ -1250,6 +1585,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                 id="btn-mulligan-redraw"
                 type="button"
                 className="btn"
+                disabled={waitingForFirstPlayerMulligan}
                 onClick={() => onAction({ type: 'MULLIGAN', keep: false })}
               >
                 全部洗回重抽 4 張
@@ -1258,6 +1594,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                 id="btn-mulligan-keep"
                 type="button"
                 className="btn btn-primary"
+                disabled={waitingForFirstPlayerMulligan}
                 onClick={() => onAction({ type: 'MULLIGAN', keep: true })}
               >
                 保留手牌・開戰！
@@ -1275,9 +1612,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
             <div className="modal-card" style={{ maxWidth: 460, textAlign: 'center' }}>
               <h2 style={{ margin: '0 0 10px', fontSize: 19 }}>合體靈魂離場處理</h2>
               <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 18 }}>
-                合體對象已離場！是否將合體卡「
+                合體對象已離場（{state.battle.pendingBraveLeave.reason}）！是否將合體卡「
                 <strong>{catalog[state.battle.pendingBraveLeave.brave.cardId]?.name}</strong>
-                」從預備區放置能量以靈魂狀態留在場上？
+                」放置維持能量以靈魂狀態留在場上
+                {state.battle.pendingBraveLeave.wasAttacker
+                  ? '（並繼續進行攻擊）'
+                  : state.battle.pendingBraveLeave.wasBlocker
+                    ? '（並繼續進行阻擋）'
+                    : ''}
+                ？
               </p>
               <div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
                 <button
@@ -1291,7 +1634,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
                     })
                   }
                 >
-                  一同移至廢棄區
+                  隨合體對象一同離場
                 </button>
                 <button
                   type="button"

@@ -84,12 +84,16 @@ export interface FieldUnit {
   hasSoulCore: boolean;
   exhausted: boolean;
   brave: AttachedBrave | null;
+  braves?: AttachedBrave[];
   tempBpTurn: number;
   tempBpBattle: number;
   tempSymbolsTurn: number;
   tempKeywordsTurn: string[];
   assaultUsedThisTurn: number;
   cannotBeBlockedBattle: boolean;
+  tempColorlessBattle?: boolean;
+  cannotAttackTurn?: boolean;
+  cannotBlockTurn?: boolean;
 }
 
 export interface FieldNexus {
@@ -155,12 +159,16 @@ export interface PendingBraveLeave {
   wasAttacker: boolean;
   wasBlocker: boolean;
   originalExhausted: boolean;
+  destination?: 'trash' | 'hand' | 'deck_top' | 'deck_bottom';
+  resumeSubStep?: BattleSubStep | 'finish_battle' | 'none';
 }
 
 export interface BattleState {
   subStep: BattleSubStep;
   attackerUid: string | null;
   blockerUid: string | null;
+  forcedBlockerUid?: string | null;
+  isDesignatedAttack?: boolean;
   flashTurn: PlayerIndex;
   flashConsecutivePasses: number;
   clashActive: boolean;
@@ -169,10 +177,13 @@ export interface BattleState {
   windstormCount: number;
   endAttackStepPending: boolean;
   preventLifeDamage: boolean;
+  lifeFloorZeroProtected?: boolean;
+  maxLifeLossThisBattle?: number | null;
   defenderMagicLocked: boolean;
   unblockableMaxBp: number | null;
   usedMagicsThisBattle: { playerIndex: PlayerIndex; uid: string; cardId: string }[];
   pendingBraveLeave: PendingBraveLeave | null;
+  pendingBraveLeaves?: PendingBraveLeave[];
 }
 
 export interface GameLogEntry {
@@ -227,6 +238,9 @@ export type GameAction =
       initialCores: number;
       useSoulCore?: boolean;
       targetUnitUid?: string; // for direct Brave summon onto a Spirit
+      ascensionUnitUid?: string; // for 【転召】 tribute Spirit
+      effectTargetUid?: string; // for targeted OnSummon effects
+      effectTargetOwner?: PlayerIndex;
     }
   | {
       type: 'DEPLOY_NEXUS';
@@ -256,17 +270,20 @@ export type GameAction =
   | {
       type: 'BRAVE_SEPARATE';
       unitUid: string;
+      braveUid?: string;
       coresForBrave: number;
     }
   | {
       type: 'BRAVE_SWAP';
       sourceUnitUid: string;
       targetUnitUid: string;
+      braveUid?: string;
     }
   | {
       type: 'DECLARE_ATTACK';
       attackerUid: string;
       useAssaultNexusUid?: string;
+      designatedTargetUid?: string;
     }
   | {
       type: 'FLASH_PASS';
@@ -274,7 +291,8 @@ export type GameAction =
   | {
       type: 'FLASH_AWAKEN';
       targetUnitUid: string;
-      sourceUnitUid: string;
+      sourceUnitUid?: string;
+      fromReserve?: boolean;
       amount: number;
       moveSoulCore?: boolean;
     }
@@ -283,6 +301,8 @@ export type GameAction =
       handUid: string;
       initialCores: number;
       useSoulCore?: boolean;
+      effectTargetUid?: string;
+      effectTargetOwner?: PlayerIndex;
     }
   | {
       type: 'DECLARE_BLOCK';

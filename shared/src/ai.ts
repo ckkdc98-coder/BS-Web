@@ -3,8 +3,17 @@ import {
   CardCatalog,
   calculateActualCost,
   canBraveCombine,
+  canServeAsAscensionTribute,
+  getActiveUnitClauses,
+  getDesignatedAttackFilter,
+  getTotalPayableCores,
+  getUnitAttackRestriction,
   getUnitBP,
+  getUnitColors,
   getUnitSymbols,
+  hasArmorAgainst,
+  hasAscensionExhaustSubstitute,
+  parseAscensionRequirement,
   unitCannotBlock,
 } from './rules.js';
 import { getMagicTimings, isSwiftCard } from './effects.js';
@@ -26,8 +35,11 @@ export function computeAIAction(
   const bpOf = (u: typeof ai.field[0]) =>
     getUnitBP(u, catalog, state.players[u.owner], ctx);
 
-  // 1. 起始調度
+  // 1. 起始調度（嚴格遵守先攻先決定、後攻後決定的官方順序！）
   if (state.phase === 'mulligan' && !ai.mulliganDone) {
+    if (aiIndex !== state.firstPlayer && !state.players[state.firstPlayer].mulliganDone) {
+      return null;
+    }
     const lowCostCount = ai.hand.filter((c) => (catalog[c.cardId]?.cost ?? 9) <= 4).length;
     return { type: 'MULLIGAN', keep: lowCostCount >= 1 };
   }
@@ -39,7 +51,8 @@ export function computeAIAction(
   ) {
     const bCard = catalog[state.battle.pendingBraveLeave.brave.cardId];
     const lv1 = bCard?.levels[0]?.core ?? 1;
-    const keep = ai.reserve >= lv1;
+    const avail = getTotalPayableCores(ai, catalog, state);
+    const keep = ai.reserve >= lv1 && avail >= lv1;
     return { type: 'RESOLVE_BRAVE_LEAVE', keepOnField: keep, coresFromReserve: lv1 };
   }
 
@@ -57,7 +70,6 @@ export function computeAIAction(
       (u) => u.uid === state.battle.blockerUid
     );
 
-    // 若防守方快要輸或場上沒有阻擋者，嘗試使用防禦魔法或神速
     if (isDefender && attacker) {
       if (!state.battle.defenderMagicLocked) {
         for (const inst of ai.hand) {
@@ -68,21 +80,22 @@ export function computeAIAction(
           if (cost > ai.reserve) continue;
           const txt = card.effectsJa.join(' ');
           if (
-            /アタックステップを終了|ライフは減らない|破壊|疲労|手札に戻す|BP\+/.test(txt) &&
+            /アタックステップを終了|ライフは減らない|ライフは0にならない|ライフは減らされない|破壊|疲労|手札に戻す|BP[+＋]/.test(
+              txt
+            ) &&
             (ai.life <= 2 || blocker !== undefined)
           ) {
             return {
               type: 'PLAY_MAGIC',
               handUid: inst.uid,
               timing: 'flash',
-              targetUid: /BP\+/.test(txt) ? blocker?.uid : attacker.uid,
-              targetOwner: /BP\+/.test(txt) ? aiIndex : oppIndex,
+              targetUid: /BP[+＋]/.test(txt) ? blocker?.uid : attacker.uid,
+              targetOwner: /BP[+＋]/.test(txt) ? aiIndex : oppIndex,
             };
           }
         }
       }
 
-      // 若沒有阻擋者且有【神速】，緊急召喚阻擋
       const hasRefreshed = ai.field.some((u) => !u.exhausted);
       if (!hasRefreshed && state.battle.subStep === 'flash1') {
         for (const inst of ai.hand) {
@@ -101,7 +114,6 @@ export function computeAIAction(
       }
     }
 
-    // 攻擊方在被阻擋且 BP 略遜時，嘗試使用 BP+ 靈動魔法反殺
     if (!isDefender && attacker && blocker) {
       const atkBp = bpOf(attacker);
       const blkBp = bpOf(blocker);
@@ -112,13 +124,14 @@ export function computeAIAction(
           if (!getMagicTimings(card).hasFlash) continue;
           const cost = calculateActualCost(card, ai, catalog);
           if (cost > ai.reserve) continue;
-          if (/BP\+|破壊/.test(card.effectsJa.join(' '))) {
+          const txt = card.effectsJa.join(' ');
+          if (/BP[+＋]|破壊/.test(txt)) {
             return {
               type: 'PLAY_MAGIC',
               handUid: inst.uid,
               timing: 'flash',
-              targetUid: /BP\+/.test(card.effectsJa.join(' ')) ? attacker.uid : blocker.uid,
-              targetOwner: /BP\+/.test(card.effectsJa.join(' ')) ? aiIndex : oppIndex,
+              targetUid: /BP[+＋]/.test(txt) ? attacker.uid : blocker.uid,
+              targetOwner: /BP[+＋]/.test(txt) ? aiIndex : oppIndex,
             };
           }
         }
@@ -131,28 +144,27 @@ export function computeAIAction(
   // 4. 宣告阻擋
   if (state.phase === 'attack' && state.battle.subStep === 'block' && state.activePlayer !== aiIndex) {
     const attacker = opp.field.find((u) => u.uid === state.battle.attackerUid);
+    const atkBp = attacker ? bpOf(attacker) : undefined;
     const refreshed = ai.field.filter(
       (u) =>
         !u.exhausted &&
-        !unitCannotBlock(u, catalog) &&
+        !unitCannotBlock(u, catalog, atkBp, ai) &&
         (state.battle.unblockableMaxBp === null || bpOf(u) > state.battle.unblockableMaxBp)
     );
     if (!attacker || refreshed.length === 0 || attacker.cannotBeBlockedBattle) {
       return { type: 'DECLARE_BLOCK', blockerUid: null };
     }
 
-    const atkBp = bpOf(attacker);
-    const atkDmg = getUnitSymbols(attacker, catalog);
+    const attackerBpVal = bpOf(attacker);
+    const atkDmg = getUnitSymbols(attacker, catalog, opp);
 
-    // 找能擊敗攻擊者的最小 BP 阻擋者
     const winners = refreshed
-      .filter((u) => bpOf(u) > atkBp)
+      .filter((u) => bpOf(u) > attackerBpVal)
       .sort((a, b) => bpOf(a) - bpOf(b));
     if (winners.length > 0) {
       return { type: 'DECLARE_BLOCK', blockerUid: winners[0].uid };
     }
 
-    // 若生命值吃下傷害就會輸，或對手發動【激突】，強制以最弱者阻擋
     if (ai.life <= atkDmg || state.battle.clashActive) {
       const cheapest = [...refreshed].sort((a, b) => bpOf(a) - bpOf(b));
       return { type: 'DECLARE_BLOCK', blockerUid: cheapest[0].uid };
@@ -166,7 +178,7 @@ export function computeAIAction(
 
   // 5. 主要階段決策
   if (state.phase === 'main') {
-    // 5a. 先配置低費核心卡（最多同時 2 張以維持節奏）
+    // 5a. 配置低費核心卡
     if (ai.nexuses.length < 2) {
       const nexCandidate = ai.hand
         .map((inst) => ({ inst, card: catalog[inst.cardId] }))
@@ -185,7 +197,7 @@ export function computeAIAction(
       }
     }
 
-    // 5b. 優先嘗試直接合體召喚合體卡（Brave！）
+    // 5b. 直接合體召喚合體卡（支援雙重合體 BS13-X01 與合體條件檢查！）
     for (const inst of ai.hand) {
       const card = catalog[inst.cardId];
       if (!card || card.category !== 'brave') continue;
@@ -202,16 +214,36 @@ export function computeAIAction(
       }
     }
 
-    // 5c. 召喚手牌中能負擔的最強靈魂卡（場上最多維持 5 體避免耗乾能量）
+    // 5c. 召喚靈魂卡（含【転召】條件與祭品檢查！）
+    const oppForbidsSpiritBrave = opp.field.some((u) =>
+      getActiveUnitClauses(u, catalog).some(({ clause }) =>
+        /相手は、ブレイヴをスピリット状態にできない/.test(clause.body)
+      )
+    );
+
     if (ai.field.length < 5) {
       const spiritChoices = ai.hand
         .map((inst) => {
           const card = catalog[inst.cardId];
           if (!card || (card.category !== 'spirit' && card.category !== 'brave')) return null;
+          if (card.category === 'brave' && oppForbidsSpiritBrave) return null;
           const cost = calculateActualCost(card, ai, catalog);
           const lv1 = card.levels[0]?.core ?? 1;
           if (ai.reserve < cost + lv1) return null;
-          return { inst, card, cost, lv1 };
+
+          const ascReq = parseAscensionRequirement(card);
+          let ascUid: string | undefined;
+          if (ascReq) {
+            const cands = ai.field.filter(
+              (u) =>
+                canServeAsAscensionTribute(u, ascReq, catalog, state) &&
+                (hasAscensionExhaustSubstitute(u, catalog) ||
+                  !(u.hasSoulCore && ascReq.destination === 'void' && ai.reserve - cost <= 0))
+            );
+            if (cands.length === 0) return null;
+            ascUid = cands.sort((a, b) => a.cores - b.cores)[0].uid;
+          }
+          return { inst, card, cost, lv1, ascUid };
         })
         .filter((x): x is NonNullable<typeof x> => x !== null)
         .sort((a, b) => b.card.cost - a.card.cost);
@@ -222,11 +254,12 @@ export function computeAIAction(
           type: 'SUMMON_SPIRIT',
           handUid: best.inst.uid,
           initialCores: best.lv1,
+          ascensionUnitUid: best.ascUid,
         };
       }
     }
 
-    // 5d. 若預備區有多餘能量，優先將能量分配給最高費靈魂卡升級到 Lv2/Lv3（留 2 顆能量備用靈動魔法）
+    // 5d. 將多餘能量分配升級主力靈魂卡至 Lv2/Lv3
     if (ai.reserve > 2 && ai.field.length > 0) {
       const sortedUnits = [...ai.field].sort(
         (a, b) => (catalog[b.cardId]?.cost ?? 0) - (catalog[a.cardId]?.cost ?? 0)
@@ -249,7 +282,7 @@ export function computeAIAction(
       }
     }
 
-    // 5e. 嘗試使用主要階段抽牌／補能量魔法
+    // 5e. 使用主要階段抽牌／補能量魔法
     for (const inst of ai.hand) {
       const card = catalog[inst.cardId];
       if (!card || card.category !== 'magic') continue;
@@ -260,7 +293,7 @@ export function computeAIAction(
       }
     }
 
-    // 5f. 若場上有未合體合體卡且有可合體對象，合體！
+    // 5f. 場上未合體合體卡進行合體
     for (const bUnit of ai.field) {
       const bCard = catalog[bUnit.cardId];
       if (!bCard || bCard.category !== 'brave') continue;
@@ -279,11 +312,11 @@ export function computeAIAction(
     return { type: 'NEXT_PHASE' };
   }
 
-  // 6. 攻擊階段決策
+  // 6. 攻擊階段決策（嚴格排除持有無法攻擊限制的靈魂卡，並支援智慧「指定攻擊」！）
   if (state.phase === 'attack' && state.battle.subStep === 'idle') {
     const attackers = ai.field
-      .filter((u) => !u.exhausted)
-      .sort((a, b) => getUnitBP(b, catalog) - getUnitBP(a, catalog));
+      .filter((u) => !u.exhausted && getUnitAttackRestriction(u, state, catalog) === null)
+      .sort((a, b) => bpOf(b) - bpOf(a));
 
     if (attackers.length === 0) {
       return { type: 'END_ATTACK_STEP' };
@@ -291,19 +324,39 @@ export function computeAIAction(
 
     const oppMaxRefreshedBp = Math.max(
       0,
-      ...opp.field.filter((u) => !u.exhausted).map((u) => getUnitBP(u, catalog))
+      ...opp.field.filter((u) => !u.exhausted).map((u) => bpOf(u))
     );
 
-    // 只要比對手最強阻擋者強、或對手沒阻擋者、或我方數量多能強攻，就發動攻擊！
     const goodAttacker = attackers.find(
       (u) =>
-        getUnitBP(u, catalog) >= oppMaxRefreshedBp ||
+        bpOf(u) >= oppMaxRefreshedBp ||
         opp.field.filter((f) => !f.exhausted).length === 0 ||
         attackers.length >= 2 ||
-        opp.life <= getUnitSymbols(u, catalog)
+        opp.life <= getUnitSymbols(u, catalog, ai)
     );
 
     if (goodAttacker) {
+      // 若具備指定攻擊（如太陽龍／光龍騎神）且對手生命充裕、場上有高威脅但 BP 較低的靈魂卡，優先指定獵殺！
+      const desFilter = getDesignatedAttackFilter(goodAttacker, ai, catalog);
+      if (desFilter && opp.life > getUnitSymbols(goodAttacker, catalog, ai)) {
+        const atkColors = getUnitColors(goodAttacker, catalog);
+        const snipeTarget = opp.field
+          .filter(
+            (t) =>
+              desFilter(t) &&
+              bpOf(t) < bpOf(goodAttacker) &&
+              !hasArmorAgainst(t, atkColors, catalog, opp) &&
+              (catalog[t.cardId]?.cost ?? 0) >= 5
+          )
+          .sort((a, b) => (catalog[b.cardId]?.cost ?? 0) - (catalog[a.cardId]?.cost ?? 0))[0];
+        if (snipeTarget) {
+          return {
+            type: 'DECLARE_ATTACK',
+            attackerUid: goodAttacker.uid,
+            designatedTargetUid: snipeTarget.uid,
+          };
+        }
+      }
       return { type: 'DECLARE_ATTACK', attackerUid: goodAttacker.uid };
     }
 
