@@ -387,11 +387,14 @@ export class RoomManager {
     const s1 = room.slots[1];
     if (!s0 || !s1 || !s0.deck || !s1.deck) return;
 
-    room.state = createInitialGameState({
-      matchId: `m_${room.roomId}_${Date.now()}`,
-      p0: { id: s0.clientId ?? 'ai_0', name: s0.name, isAI: s0.isAI, deck: s0.deck },
-      p1: { id: s1.clientId ?? 'ai_1', name: s1.name, isAI: s1.isAI, deck: s1.deck },
-    });
+    room.state = createInitialGameState(
+      {
+        matchId: `m_${room.roomId}_${Date.now()}`,
+        p0: { id: s0.clientId ?? 'ai_0', name: s0.name, isAI: s0.isAI, deck: s0.deck },
+        p1: { id: s1.clientId ?? 'ai_1', name: s1.name, isAI: s1.isAI, deck: s1.deck },
+      },
+      this.catalog
+    );
 
     this.broadcastRoomUpdate(room);
     this.broadcastGameState(room);

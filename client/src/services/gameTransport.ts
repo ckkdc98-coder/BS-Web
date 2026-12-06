@@ -462,11 +462,14 @@ export class GameTransport {
   private startLocalMatch(): void {
     const r = this.localRoom;
     if (!r || !r.guestDeck) return;
-    r.state = createInitialGameState({
-      matchId: `local_${r.roomId}_${Date.now()}`,
-      p0: { id: 'p0', name: r.hostName, isAI: false, deck: r.hostDeck },
-      p1: { id: 'p1', name: r.guestName ?? 'AI', isAI: r.guestIsAI, deck: r.guestDeck },
-    });
+    r.state = createInitialGameState(
+      {
+        matchId: `local_${r.roomId}_${Date.now()}`,
+        p0: { id: 'p0', name: r.hostName, isAI: false, deck: r.hostDeck },
+        p1: { id: 'p1', name: r.guestName ?? 'AI', isAI: r.guestIsAI, deck: r.guestDeck },
+      },
+      this.catalog
+    );
     this.broadcastRoomUpdate();
     this.syncLocalState();
     this.scheduleLocalAIIfNeeded();

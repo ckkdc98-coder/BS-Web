@@ -20,20 +20,27 @@ import {
   canBraveCombine,
   getTotalPayableCores,
   getUnitBP,
+  getUnitCost,
   getUnitLevel,
   getUnitSymbols,
+  unitCannotBlock,
 } from './rules.js';
 import {
   EffectContext,
   executeMagicCard,
   getAwakenType,
   getMagicTimings,
+  getUndyingTriggerCosts,
   hasHolyLife,
   isSwiftCard,
   triggerOnAttackEffects,
+  triggerOnBattleWinDestroy,
   triggerOnBlockEffects,
+  triggerOnDeployNexusEffects,
   triggerOnDestructionEffects,
+  triggerOnOpponentSpiritDestroyed,
   triggerOnSummonEffects,
+  triggerStepEffects,
 } from './effects.js';
 
 function shuffle<T>(arr: T[]): T[] {
@@ -54,11 +61,22 @@ function createEmptyBattle(): BattleState {
     flashConsecutivePasses: 0,
     clashActive: false,
     curseActive: false,
+    radianceActive: false,
     windstormCount: 0,
     endAttackStepPending: false,
     preventLifeDamage: false,
+    defenderMagicLocked: false,
+    unblockableMaxBp: null,
+    usedMagicsThisBattle: [],
     pendingBraveLeave: null,
   };
+}
+
+function unitBpNow(state: GameState, unit: FieldUnit, catalog: CardCatalog): number {
+  return getUnitBP(unit, catalog, state.players[unit.owner], {
+    activePlayer: state.activePlayer,
+    phase: state.phase,
+  });
 }
 
 export interface CreateMatchInput {
@@ -68,7 +86,10 @@ export interface CreateMatchInput {
   firstPlayer?: PlayerIndex;
 }
 
-export function createInitialGameState(input: CreateMatchInput): GameState {
+export function createInitialGameState(
+  input: CreateMatchInput,
+  catalog?: CardCatalog
+): GameState {
   let nextUid = 1;
   const expandDeck = (deck: DeckList): CardInstance[] => {
     const cards: CardInstance[] = [];
@@ -102,7 +123,7 @@ export function createInitialGameState(input: CreateMatchInput): GameState {
       trash: [],
       field: [],
       nexuses: [],
-      mulliganDone: cfg.isAI, // AI keeps opening hand automatically
+      mulliganDone: cfg.isAI,
     };
   };
 
@@ -134,9 +155,8 @@ export function createInitialGameState(input: CreateMatchInput): GameState {
     'system'
   );
 
-  // If both players are AI (unlikely) or already done with mulligan, start Turn 1 immediately
   if (p0.mulliganDone && p1.mulliganDone) {
-    beginTurn(state);
+    beginTurn(state, catalog);
   }
 
   return state;
@@ -235,9 +255,8 @@ function millCards(state: GameState, pIdx: PlayerIndex, count: number): number {
 
 /**
  * 依據官方規則（Eternal Ver.17.0 P.19-21）自動推進 開始→能量→抽牌→回復→主要階段
- * 第一回合（先攻第1回合）跳過能量階段與攻擊階段！
  */
-function beginTurn(state: GameState): void {
+function beginTurn(state: GameState, catalog?: CardCatalog): void {
   const pIdx = state.activePlayer;
   const p = state.players[pIdx];
   const oppIdx: PlayerIndex = pIdx === 0 ? 1 : 0;
@@ -253,6 +272,14 @@ function beginTurn(state: GameState): void {
     return;
   }
 
+  // 觸發開始階段場地效果
+  if (catalog) {
+    triggerStepEffects(state, pIdx, 'start', catalog, (pi, card, unit) =>
+      makeEffectCtx(state, catalog, pi, card, { sourceUnit: unit })
+    );
+    if (checkWinner(state)) return;
+  }
+
   // 能量階段（第 1 回合跳過！）
   if (state.turnNumber === 1) {
     addLog(state, pIdx, `第 1 回合特例：跳過能量階段。`, 'system');
@@ -266,6 +293,12 @@ function beginTurn(state: GameState): void {
   state.phase = 'draw';
   const drawn = drawCards(state, pIdx, 1);
   addLog(state, pIdx, `【抽牌階段】抽了 ${drawn} 張牌（牌組剩餘 ${p.deck.length} 張）。`, 'system');
+  if (catalog) {
+    triggerStepEffects(state, pIdx, 'draw', catalog, (pi, card, unit) =>
+      makeEffectCtx(state, catalog, pi, card, { sourceUnit: unit })
+    );
+    if (checkWinner(state)) return;
+  }
 
   // 回復階段
   state.phase = 'refresh';
@@ -292,14 +325,22 @@ function beginTurn(state: GameState): void {
     'system'
   );
 
-  // 進入主要階段
   state.phase = 'main';
   state.battle = createEmptyBattle();
 }
 
-function endTurn(state: GameState): void {
+function endTurn(state: GameState, catalog?: CardCatalog): void {
   const pIdx = state.activePlayer;
   state.phase = 'end';
+
+  // 觸發結束階段場地效果
+  if (catalog) {
+    triggerStepEffects(state, pIdx, 'end', catalog, (pi, card, unit) =>
+      makeEffectCtx(state, catalog, pi, card, { sourceUnit: unit })
+    );
+    if (checkWinner(state)) return;
+  }
+
   for (const player of state.players) {
     for (const u of player.field) {
       u.tempBpTurn = 0;
@@ -315,23 +356,23 @@ function endTurn(state: GameState): void {
 
   state.activePlayer = pIdx === 0 ? 1 : 0;
   state.turnNumber += 1;
-  beginTurn(state);
+  beginTurn(state, catalog);
 }
 
 /**
- * 從玩家的預備區（不足時再從場地能量）支付費用至廢棄區
+ * 從預備區／場地支付費用至廢棄區（可選擇是否延後消滅判定以符合召喚待機規則）
  */
 function payCost(
   state: GameState,
   pIdx: PlayerIndex,
   cost: number,
   catalog: CardCatalog,
-  reserveOnly = false
+  opts?: { reserveOnly?: boolean; deferAnnihilation?: boolean }
 ): { ok: boolean; error?: string } {
   const p = state.players[pIdx];
   if (cost <= 0) return { ok: true };
 
-  if (reserveOnly) {
+  if (opts?.reserveOnly) {
     if (p.reserve < cost) {
       return { ok: false, error: `預備區能量不足（需要 ${cost}，目前 ${p.reserve}）` };
     }
@@ -351,7 +392,7 @@ function payCost(
   }
 
   let rem = cost;
-  // 1. 優先從預備區支付（保留靈魂能量到最後）
+  // 1. 優先從預備區支付
   if (p.reserve > 0) {
     const take = Math.min(rem, p.reserve);
     const takeSoul = p.reserveHasSoulCore && take === p.reserve;
@@ -381,7 +422,7 @@ function payCost(
     }
   }
 
-  // 3. 最後從靈魂卡上多餘能量支付，若仍不足才扣到消滅
+  // 3. 接著從靈魂卡的多餘能量支付
   if (rem > 0) {
     for (const u of p.field) {
       if (rem <= 0) break;
@@ -395,6 +436,7 @@ function payCost(
     }
   }
 
+  // 4. 最後才從 Lv1 靈魂卡支付（將導致該靈魂卡於結算後消滅）
   if (rem > 0) {
     for (const u of p.field) {
       if (rem <= 0) break;
@@ -411,7 +453,9 @@ function payCost(
     }
   }
 
-  checkAnnihilation(state, pIdx, catalog);
+  if (!opts?.deferAnnihilation) {
+    checkAnnihilation(state, pIdx, catalog);
+  }
   return { ok: true };
 }
 
@@ -428,7 +472,6 @@ function checkAnnihilation(
   for (const u of p.field) {
     const lv = getUnitLevel(u, catalog);
     if (lv <= 0) {
-      // 消滅：剩餘能量回預備區，卡牌入廢棄區
       if (u.cores > 0) {
         p.reserve += u.cores;
         if (u.hasSoulCore) {
@@ -469,16 +512,19 @@ function makeEffectCtx(
     log: (text, kind = 'effect') => addLog(state, playerIndex, text, kind),
     drawCards: (pIdx, n) => drawCards(state, pIdx, n),
     millCards: (pIdx, n) => millCards(state, pIdx, n),
-    destroyUnit: (ownerIdx, uid, reason) =>
-      destroyUnit(state, ownerIdx, uid, reason, catalog),
-    bounceUnit: (ownerIdx, uid, toBottom) =>
-      bounceUnit(state, ownerIdx, uid, catalog, toBottom),
+    destroyUnit: (ownerIdx, uid, reason, byBattleBp) =>
+      destroyUnit(state, ownerIdx, uid, reason, catalog, byBattleBp),
+    destroyNexus: (ownerIdx, uid, reason) =>
+      destroyNexus(state, ownerIdx, uid, reason, catalog),
+    bounceUnit: (ownerIdx, uid, dest) =>
+      bounceUnit(state, ownerIdx, uid, catalog, dest),
     checkAnnihilation: (pIdx) => checkAnnihilation(state, pIdx, catalog),
+    checkWinner: () => checkWinner(state),
     ...extra,
   };
 }
 
-function destroyUnit(
+function destroyNexus(
   state: GameState,
   ownerIdx: PlayerIndex,
   uid: string,
@@ -486,10 +532,92 @@ function destroyUnit(
   catalog: CardCatalog
 ): void {
   const p = state.players[ownerIdx];
+  const idx = p.nexuses.findIndex((n) => n.uid === uid);
+  if (idx === -1) return;
+  const [nex] = p.nexuses.splice(idx, 1);
+  if (nex.cores > 0) {
+    p.reserve += nex.cores;
+    if (nex.hasSoulCore) p.reserveHasSoulCore = true;
+  }
+  p.trash.unshift({ uid: nex.uid, cardId: nex.cardId });
+  addLog(
+    state,
+    ownerIdx,
+    `核心卡「${catalog[nex.cardId]?.name ?? nex.cardId}」被破壞（${reason}），能量返回預備區。`,
+    'effect'
+  );
+}
+
+function tryTriggerUndying(
+  state: GameState,
+  ownerIdx: PlayerIndex,
+  destroyedCost: number,
+  catalog: CardCatalog
+): void {
+  if (state.phase !== 'attack') return;
+  const p = state.players[ownerIdx];
+  for (let i = 0; i < p.trash.length; i++) {
+    const inst = p.trash[i];
+    const card = catalog[inst.cardId];
+    if (!card || card.category !== 'spirit') continue;
+    const triggerCosts = getUndyingTriggerCosts(card);
+    if (!triggerCosts.includes(destroyedCost)) continue;
+
+    const actualCost = calculateActualCost(card, p, catalog);
+    const lv1 = card.levels[0]?.core ?? 1;
+    if (p.reserve >= actualCost + lv1) {
+      const payRes = payCost(state, ownerIdx, actualCost, catalog, {
+        reserveOnly: true,
+        deferAnnihilation: true,
+      });
+      if (!payRes.ok) continue;
+      p.trash.splice(i, 1);
+      const placed = takeCoresForPlacement(state, ownerIdx, lv1, false, catalog);
+      const summoned: FieldUnit = {
+        uid: inst.uid,
+        cardId: inst.cardId,
+        owner: ownerIdx,
+        cores: placed.cores,
+        hasSoulCore: placed.hasSoulCore,
+        exhausted: false,
+        brave: null,
+        tempBpTurn: 0,
+        tempBpBattle: 0,
+        tempSymbolsTurn: 0,
+        tempKeywordsTurn: [],
+        assaultUsedThisTurn: 0,
+        cannotBeBlockedBattle: false,
+      };
+      p.field.push(summoned);
+      addLog(
+        state,
+        ownerIdx,
+        `【不死】觸發！「${card.name}」從廢棄區支付費用 ${actualCost} 復活召喚！`,
+        'effect'
+      );
+      triggerOnSummonEffects(
+        makeEffectCtx(state, catalog, ownerIdx, card, { sourceUnit: summoned })
+      );
+      break; // 每次破壞觸發 1 體避免耗乾預備區
+    }
+  }
+}
+
+function destroyUnit(
+  state: GameState,
+  ownerIdx: PlayerIndex,
+  uid: string,
+  reason: string,
+  catalog: CardCatalog,
+  _byBattleBp = false
+): void {
+  const p = state.players[ownerIdx];
+  const oppIdx: PlayerIndex = ownerIdx === 0 ? 1 : 0;
   const idx = p.field.findIndex((u) => u.uid === uid);
   if (idx === -1) return;
   const [unit] = p.field.splice(idx, 1);
   const card = catalog[unit.cardId];
+  const destroyedCost = getUnitCost(unit, catalog);
 
   // 先觸發破壞時效果（Eternal Ver.17.0 P.32）
   if (card) {
@@ -519,12 +647,19 @@ function destroyUnit(
     'battle'
   );
 
+  // 觸發對手的「相手のスピリットを破壊したとき」連動效果（如 BS10-081 灼熱之谷抽 1 張！）
+  triggerOnOpponentSpiritDestroyed(state, oppIdx, catalog, (pi, c, u) =>
+    makeEffectCtx(state, catalog, pi, c, { sourceUnit: u })
+  );
+
+  // 觸發己方廢棄區的【不死：コストX】復活召喚！
+  tryTriggerUndying(state, ownerIdx, destroyedCost, catalog);
+
   // 合體靈魂卡離開場地規則（Eternal Ver.17.0 P.37-38）
   if (unit.brave) {
     const bCard = catalog[unit.brave.cardId];
     const lv1Core = bCard?.levels[0]?.core ?? 1;
     if (p.isAI || p.reserve < lv1Core) {
-      // AI 自動判斷：若預備區足夠且不是負面，留場
       if (p.isAI && p.reserve >= lv1Core) {
         const takeSoul = p.reserveHasSoulCore && p.reserve === lv1Core;
         p.reserve -= lv1Core;
@@ -563,7 +698,6 @@ function destroyUnit(
         );
       }
     } else {
-      // 玩家可自由選擇是否留場！
       state.battle.pendingBraveLeave = {
         playerIndex: ownerIdx,
         brave: unit.brave,
@@ -588,7 +722,7 @@ function bounceUnit(
   ownerIdx: PlayerIndex,
   uid: string,
   catalog: CardCatalog,
-  toBottomDeck = false
+  dest: 'hand' | 'deck_top' | 'deck_bottom' = 'hand'
 ): void {
   const p = state.players[ownerIdx];
   const idx = p.field.findIndex((u) => u.uid === uid);
@@ -599,21 +733,23 @@ function bounceUnit(
     if (unit.hasSoulCore) p.reserveHasSoulCore = true;
   }
   const inst: CardInstance = { uid: unit.uid, cardId: unit.cardId };
-  if (toBottomDeck) p.deck.push(inst);
-  else p.hand.push(inst);
-
+  const pushDest = (ci: CardInstance) => {
+    if (dest === 'deck_bottom') p.deck.push(ci);
+    else if (dest === 'deck_top') p.deck.unshift(ci);
+    else p.hand.push(ci);
+  };
+  pushDest(inst);
   if (unit.brave) {
-    const bInst: CardInstance = { uid: unit.brave.uid, cardId: unit.brave.cardId };
-    if (toBottomDeck) p.deck.push(bInst);
-    else p.hand.push(bInst);
+    pushDest({ uid: unit.brave.uid, cardId: unit.brave.cardId });
   }
   if (state.battle.attackerUid === unit.uid) state.battle.attackerUid = null;
   if (state.battle.blockerUid === unit.uid) state.battle.blockerUid = null;
 
+  const destLabel = dest === 'deck_bottom' ? '牌組底' : dest === 'deck_top' ? '牌組頂' : '手牌';
   addLog(
     state,
     ownerIdx,
-    `「${catalog[unit.cardId]?.name ?? unit.cardId}」返回${toBottomDeck ? '牌組底' : '手牌'}！`,
+    `「${catalog[unit.cardId]?.name ?? unit.cardId}」返回${destLabel}！`,
     'effect'
   );
 }
@@ -632,7 +768,6 @@ function resolveBattle(state: GameState, catalog: CardCatalog): void {
     : undefined;
 
   if (!state.battle.blockerUid) {
-    // 未宣告阻擋：直接對生命值造成傷害（P.32）
     if (attacker && !state.battle.preventLifeDamage) {
       const dmg = getUnitSymbols(attacker, catalog);
       const actualDmg = Math.min(defPlayer.life, dmg);
@@ -651,8 +786,7 @@ function resolveBattle(state: GameState, catalog: CardCatalog): void {
           'battle'
         );
 
-        // 【聖命】攻擊減少對手生命值時，從空間+1生命值！
-        if (hasHolyLife(attacker, catalog)) {
+        if (hasHolyLife(attacker, catalog, atkPlayer)) {
           atkPlayer.life += 1;
           addLog(
             state,
@@ -666,9 +800,8 @@ function resolveBattle(state: GameState, catalog: CardCatalog): void {
       addLog(state, defIdx, `【戰鬥結算】因防禦效果，生命值未減少！`, 'battle');
     }
   } else if (attacker && blocker) {
-    // 宣告阻擋：比較 BP（P.32）
-    const atkBp = getUnitBP(attacker, catalog);
-    const blkBp = getUnitBP(blocker, catalog);
+    const atkBp = unitBpNow(state, attacker, catalog);
+    const blkBp = unitBpNow(state, blocker, catalog);
     const atkName = catalog[attacker.cardId]?.name ?? attacker.cardId;
     const blkName = catalog[blocker.cardId]?.name ?? blocker.cardId;
 
@@ -680,16 +813,22 @@ function resolveBattle(state: GameState, catalog: CardCatalog): void {
     );
 
     if (atkBp > blkBp) {
-      destroyUnit(state, defIdx, blocker.uid, 'BP比較落敗', catalog);
+      destroyUnit(state, defIdx, blocker.uid, 'BP比較落敗', catalog, true);
+      const atkCard = catalog[attacker.cardId];
+      if (atkCard && atkPlayer.field.some((u) => u.uid === attacker.uid)) {
+        triggerOnBattleWinDestroy(
+          attacker,
+          makeEffectCtx(state, catalog, atkIdx, atkCard, { sourceUnit: attacker })
+        );
+      }
     } else if (blkBp > atkBp) {
-      destroyUnit(state, atkIdx, attacker.uid, 'BP比較落敗', catalog);
-      // 【呪擊】即使攻擊方落敗，阻擋靈魂卡亦被破壞！
+      destroyUnit(state, atkIdx, attacker.uid, 'BP比較落敗', catalog, true);
       if (state.battle.curseActive) {
         destroyUnit(state, defIdx, blocker.uid, '【呪擊】效果', catalog);
       }
     } else {
-      destroyUnit(state, atkIdx, attacker.uid, 'BP相同同歸於盡', catalog);
-      destroyUnit(state, defIdx, blocker.uid, 'BP相同同歸於盡', catalog);
+      destroyUnit(state, atkIdx, attacker.uid, 'BP相同同歸於盡', catalog, true);
+      destroyUnit(state, defIdx, blocker.uid, 'BP相同同歸於盡', catalog, true);
     }
   } else {
     addLog(state, null, `【戰鬥結算】阻擋已成立，但參戰靈魂已離場，防禦方生命值不受傷害。`, 'battle');
@@ -697,16 +836,38 @@ function resolveBattle(state: GameState, catalog: CardCatalog): void {
 
   if (checkWinner(state)) return;
 
-  // 若等待合體卡離場選擇，暫不清空戰鬥狀態
   if (state.battle.subStep === 'brave_leave_choice') {
     return;
   }
 
-  finishBattle(state);
+  finishBattle(state, catalog);
 }
 
-function finishBattle(state: GameState): void {
-  // 清除本次戰鬥暫時效果
+function finishBattle(state: GameState, catalog: CardCatalog): void {
+  // 【光芒】（黃屬性）：戰鬥結束時，將攻擊方本次戰鬥使用的魔法卡全數從廢棄區返回手牌！
+  if (state.battle.radianceActive && state.battle.usedMagicsThisBattle.length > 0) {
+    const atkIdx = state.activePlayer;
+    const atkPlayer = state.players[atkIdx];
+    const recovered: string[] = [];
+    for (const used of state.battle.usedMagicsThisBattle) {
+      if (used.playerIndex !== atkIdx) continue;
+      const tIdx = atkPlayer.trash.findIndex((c) => c.uid === used.uid);
+      if (tIdx !== -1) {
+        const [inst] = atkPlayer.trash.splice(tIdx, 1);
+        atkPlayer.hand.push(inst);
+        recovered.push(catalog[inst.cardId]?.name ?? inst.cardId);
+      }
+    }
+    if (recovered.length > 0) {
+      addLog(
+        state,
+        atkIdx,
+        `【光芒】發動！將本次戰鬥使用的魔法卡「${recovered.join('、')}」返回手牌！`,
+        'effect'
+      );
+    }
+  }
+
   for (const player of state.players) {
     for (const u of player.field) {
       u.tempBpBattle = 0;
@@ -719,7 +880,7 @@ function finishBattle(state: GameState): void {
 
   if (shouldEndAttackStep) {
     addLog(state, state.activePlayer, `因卡牌效果強制結束攻擊階段！`, 'system');
-    endTurn(state);
+    endTurn(state, catalog);
   }
 }
 
@@ -741,7 +902,6 @@ export function applyGameAction(
     return { ok: false, error: '對戰已經結束' };
   }
 
-  // 投降隨時允許
   if (action.type === 'SURRENDER') {
     const opp: PlayerIndex = playerIndex === 0 ? 1 : 0;
     state.winner = opp;
@@ -750,12 +910,10 @@ export function applyGameAction(
     return { ok: true };
   }
 
-  // 半自動手動微調面板（雙方於任何時機皆可使用以處理複雜特例，並完整紀錄於戰報）
   if (action.type === 'MANUAL_ADJUST') {
     return applyManualAdjust(state, playerIndex, action, catalog);
   }
 
-  // 起始調度階段
   if (state.phase === 'mulligan') {
     if (action.type !== 'MULLIGAN') {
       return { ok: false, error: '目前為起始調度階段，請先決定是否重抽手牌' };
@@ -775,12 +933,11 @@ export function applyGameAction(
       addLog(state, playerIndex, `${p.name} 保留起始手牌。`, 'action');
     }
     if (state.players[0].mulliganDone && state.players[1].mulliganDone) {
-      beginTurn(state);
+      beginTurn(state, catalog);
     }
     return { ok: true };
   }
 
-  // 合體離場選擇優先處理
   if (state.battle.subStep === 'brave_leave_choice' && state.battle.pendingBraveLeave) {
     const pending = state.battle.pendingBraveLeave;
     if (action.type !== 'RESOLVE_BRAVE_LEAVE' || playerIndex !== pending.playerIndex) {
@@ -798,7 +955,7 @@ export function applyGameAction(
       const moveSoul = p.reserveHasSoulCore && p.reserve === cores;
       p.reserve -= cores;
       if (moveSoul) p.reserveHasSoulCore = false;
-      const newUnit: FieldUnit = {
+      p.field.push({
         uid: pending.brave.uid,
         cardId: pending.brave.cardId,
         owner: pending.playerIndex,
@@ -812,8 +969,7 @@ export function applyGameAction(
         tempKeywordsTurn: [],
         assaultUsedThisTurn: 0,
         cannotBeBlockedBattle: false,
-      };
-      p.field.push(newUnit);
+      });
       addLog(
         state,
         pending.playerIndex,
@@ -830,11 +986,11 @@ export function applyGameAction(
       );
     }
     state.battle.pendingBraveLeave = null;
-    finishBattle(state);
+    finishBattle(state, catalog);
     return { ok: true };
   }
 
-  // 靈動時機處理（雙方皆可依 flashTurn 行動！）
+  // 靈動時機
   if (
     state.phase === 'attack' &&
     (state.battle.subStep === 'flash1' || state.battle.subStep === 'flash2')
@@ -860,6 +1016,9 @@ export function applyGameAction(
     }
 
     if (action.type === 'PLAY_MAGIC' && action.timing === 'flash') {
+      if (state.battle.defenderMagicLocked && playerIndex !== state.activePlayer) {
+        return { ok: false, error: '對手效果封鎖中：本次戰鬥期間防禦方無法使用魔法卡！' };
+      }
       const res = handlePlayMagic(state, playerIndex, action, catalog);
       if (res.ok) {
         state.battle.flashConsecutivePasses = 0;
@@ -889,7 +1048,7 @@ export function applyGameAction(
     return { ok: false, error: '靈動時機僅能使用靈動魔法、【覺醒／超覺醒】、【神速】或選擇跳過' };
   }
 
-  // 宣告阻擋步驟（防禦方專屬）
+  // 宣告阻擋步驟
   if (state.phase === 'attack' && state.battle.subStep === 'block') {
     const defIdx: PlayerIndex = state.activePlayer === 0 ? 1 : 0;
     if (playerIndex !== defIdx || action.type !== 'DECLARE_BLOCK') {
@@ -900,15 +1059,20 @@ export function applyGameAction(
       (u) => u.uid === state.battle.attackerUid
     );
 
+    const legalBlockers = def.field.filter(
+      (u) =>
+        !u.exhausted &&
+        !unitCannotBlock(u, catalog) &&
+        (state.battle.unblockableMaxBp === null ||
+          unitBpNow(state, u, catalog) > state.battle.unblockableMaxBp)
+    );
+
     if (action.blockerUid === null) {
-      // 檢查【激突】強制阻擋規則
-      const hasRefreshed = def.field.some((u) => !u.exhausted);
-      if (state.battle.clashActive && hasRefreshed && !atkUnit?.cannotBeBlockedBattle) {
-        return { ok: false, error: '對手發動【激突】！您場上有回復狀態的靈魂卡，必須選擇 1 體進行阻擋！' };
+      if (state.battle.clashActive && legalBlockers.length > 0 && !atkUnit?.cannotBeBlockedBattle) {
+        return { ok: false, error: '對手發動【激突】！您場上有可阻擋的回復狀態靈魂卡，必須選擇 1 體進行阻擋！' };
       }
       state.battle.blockerUid = null;
       addLog(state, defIdx, `${def.name} 選擇不阻擋。`, 'battle');
-      // 未阻擋時直接跳過第 2 次靈動時機進入戰鬥結算（Eternal Ver.17.0 P.31）
       resolveBattle(state, catalog);
       return { ok: true };
     }
@@ -920,6 +1084,19 @@ export function applyGameAction(
     if (!blocker || blocker.exhausted) {
       return { ok: false, error: '請選擇回復狀態的己方靈魂卡進行阻擋' };
     }
+    if (unitCannotBlock(blocker, catalog)) {
+      return { ok: false, error: '該靈魂卡持有「無法阻擋」限制' };
+    }
+    if (
+      state.battle.unblockableMaxBp !== null &&
+      unitBpNow(state, blocker, catalog) <= state.battle.unblockableMaxBp
+    ) {
+      return {
+        ok: false,
+        error: `對手攻擊無法被 BP ${state.battle.unblockableMaxBp} 以下的靈魂卡阻擋`,
+      };
+    }
+
     blocker.exhausted = true;
     state.battle.blockerUid = blocker.uid;
     addLog(
@@ -936,7 +1113,6 @@ export function applyGameAction(
       );
     }
 
-    // 進入第 2 次靈動時機（防禦方優先）
     state.battle.subStep = 'flash2';
     state.battle.flashTurn = defIdx;
     state.battle.flashConsecutivePasses = 0;
@@ -944,18 +1120,16 @@ export function applyGameAction(
     return { ok: true };
   }
 
-  // 以下操作皆僅限回合玩家
   if (playerIndex !== state.activePlayer) {
     return { ok: false, error: '目前並非您的回合' };
   }
 
-  // 主要階段操作
   if (state.phase === 'main') {
     switch (action.type) {
       case 'NEXT_PHASE': {
         if (state.turnNumber === 1) {
           addLog(state, playerIndex, `第 1 回合特例：跳過攻擊階段，直接結束回合。`, 'system');
-          endTurn(state);
+          endTurn(state, catalog);
         } else {
           state.phase = 'attack';
           state.battle = createEmptyBattle();
@@ -982,10 +1156,9 @@ export function applyGameAction(
     }
   }
 
-  // 攻擊階段（等待宣告攻擊）
   if (state.phase === 'attack' && state.battle.subStep === 'idle') {
     if (action.type === 'END_ATTACK_STEP' || action.type === 'NEXT_PHASE') {
-      endTurn(state);
+      endTurn(state, catalog);
       return { ok: true };
     }
     if (action.type === 'DECLARE_ATTACK') {
@@ -997,24 +1170,17 @@ export function applyGameAction(
       unit.exhausted = true;
       const defIdx: PlayerIndex = playerIndex === 0 ? 1 : 0;
       state.battle = {
+        ...createEmptyBattle(),
         subStep: 'flash1',
         attackerUid: unit.uid,
-        blockerUid: null,
-        flashTurn: defIdx, // 防禦方優先（Eternal Ver.17.0 P.33）
-        flashConsecutivePasses: 0,
-        clashActive: false,
-        curseActive: false,
-        windstormCount: 0,
-        endAttackStepPending: false,
-        preventLifeDamage: false,
-        pendingBraveLeave: null,
+        flashTurn: defIdx,
       };
 
       const card = catalog[unit.cardId];
       addLog(
         state,
         playerIndex,
-        `${p.name} 以「${card?.name ?? unit.cardId}」(BP ${getUnitBP(unit, catalog)}, 標誌 ${getUnitSymbols(unit, catalog)}) 宣告攻擊！`,
+        `${p.name} 以「${card?.name ?? unit.cardId}」(BP ${unitBpNow(state, unit, catalog)}, 標誌 ${getUnitSymbols(unit, catalog)}) 宣告攻擊！`,
         'battle'
       );
 
@@ -1051,7 +1217,10 @@ function handleSummonSpiritOrBrave(
     return { ok: false, error: '此卡並非靈魂卡或合體卡' };
   }
 
+  // 先依據目前場地標誌精確計算減輕後費用（Eternal Ver.17.0 P.25-26）
   const actualCost = calculateActualCost(card, p, catalog);
+  const reducedBy = card.cost - actualCost;
+
   const directBraveTarget =
     card.category === 'brave' && action.targetUnitUid
       ? p.field.find((u) => u.uid === action.targetUnitUid)
@@ -1069,33 +1238,33 @@ function handleSummonSpiritOrBrave(
   if (getTotalPayableCores(p) < totalNeeded) {
     return {
       ok: false,
-      error: `能量不足！需支付費用 ${actualCost} ＋ 維持 Lv1 放置 ${initCores} 個能量（共 ${totalNeeded}，目前可用 ${getTotalPayableCores(p)}）`,
+      error: `能量不足！原費 ${card.cost} 減輕 ${reducedBy} → 實付 ${actualCost} ＋ 維持能量 ${initCores}（共需 ${totalNeeded}，目前可用 ${getTotalPayableCores(p)}）`,
     };
   }
 
-  // 支付費用
-  const payRes = payCost(state, pIdx, actualCost, catalog);
+  // 支付費用（延後消滅檢查，符合待機狀態規則）
+  const payRes = payCost(state, pIdx, actualCost, catalog, { deferAnnihilation: true });
   if (!payRes.ok) return payRes;
 
-  // 從手牌移除
   p.hand.splice(hIdx, 1);
 
   if (directBraveTarget) {
-    // 直接合體召喚！
     directBraveTarget.brave = { uid: inst.uid, cardId: inst.cardId };
+    checkAnnihilation(state, pIdx, catalog);
     addLog(
       state,
       pIdx,
-      `${p.name} 支付費用 ${actualCost}，直接合體召喚「${card.name}」至「${catalog[directBraveTarget.cardId]?.name}」！`,
+      `${p.name} 支付費用 ${actualCost}${reducedBy > 0 ? `（減輕 ${reducedBy}）` : ''}，直接合體召喚「${card.name}」至「${catalog[directBraveTarget.cardId]?.name}」！`,
       'action'
     );
     triggerOnSummonEffects(
       makeEffectCtx(state, catalog, pIdx, card, { sourceUnit: directBraveTarget })
     );
+    checkWinner(state);
     return { ok: true };
   }
 
-  // 放置維持能量
+  // 放置維持能量（現已修正為可從預備區、核心卡、多餘能量、甚至 Lv1 靈魂卡安全取得！）
   const placed = takeCoresForPlacement(state, pIdx, initCores, Boolean(action.useSoulCore), catalog);
   const newUnit: FieldUnit = {
     uid: inst.uid,
@@ -1118,7 +1287,7 @@ function handleSummonSpiritOrBrave(
   addLog(
     state,
     pIdx,
-    `${p.name} 支付費用 ${actualCost}，召喚「${card.name}」（放置 ${newUnit.cores} 個能量，Lv${getUnitLevel(newUnit, catalog)} / BP ${getUnitBP(newUnit, catalog)}）！`,
+    `${p.name} 支付費用 ${actualCost}${reducedBy > 0 ? `（減輕 ${reducedBy}）` : ''}，召喚「${card.name}」（放置 ${newUnit.cores} 能量，Lv${getUnitLevel(newUnit, catalog)} / BP ${unitBpNow(state, newUnit, catalog)}）！`,
     'action'
   );
 
@@ -1129,12 +1298,17 @@ function handleSummonSpiritOrBrave(
   return { ok: true };
 }
 
+/**
+ * 依據官方規則（Eternal Ver.17.0 P.28）移動能量以維持新召喚或分離之靈魂卡：
+ * 依序取自 預備區 → 核心卡 → 靈魂卡多餘能量 → Lv1 靈魂卡最後能量（後者將於召喚結算後消滅）。
+ */
 function takeCoresForPlacement(
   state: GameState,
   pIdx: PlayerIndex,
   amount: number,
   preferSoulCore: boolean,
-  catalog: CardCatalog
+  catalog: CardCatalog,
+  excludeUnitUid?: string
 ): { cores: number; hasSoulCore: boolean } {
   const p = state.players[pIdx];
   let rem = amount;
@@ -1170,14 +1344,33 @@ function takeCoresForPlacement(
     }
   }
 
+  // 優先取各靈魂卡高於 Lv1 需求的多餘能量
   if (rem > 0) {
     for (const u of p.field) {
       if (rem <= 0) break;
+      if (u.uid === excludeUnitUid) continue;
       const lv1 = catalog[u.cardId]?.levels[0]?.core ?? 1;
       const spare = Math.max(0, u.cores - lv1);
       if (spare <= 0) continue;
       const t = Math.min(rem, spare);
       u.cores -= t;
+      took += t;
+      rem -= t;
+    }
+  }
+
+  // 若仍不足，允許取走場地 Lv1 靈魂卡的能量（該靈魂卡將於之後消滅，符合官方規則！）
+  if (rem > 0) {
+    for (const u of p.field) {
+      if (rem <= 0) break;
+      if (u.uid === excludeUnitUid || u.cores <= 0) continue;
+      const t = Math.min(rem, u.cores);
+      const shouldTakeSoul = u.hasSoulCore && (preferSoulCore || t === u.cores);
+      u.cores -= t;
+      if (shouldTakeSoul) {
+        u.hasSoulCore = false;
+        tookSoul = true;
+      }
       took += t;
       rem -= t;
     }
@@ -1200,12 +1393,13 @@ function handleDeployNexus(
   if (!card || card.category !== 'nexus') return { ok: false, error: '此卡並非核心卡' };
 
   const actualCost = calculateActualCost(card, p, catalog);
+  const reducedBy = card.cost - actualCost;
   const initCores = Math.max(0, action.initialCores ?? 0);
   if (getTotalPayableCores(p) < actualCost + initCores) {
-    return { ok: false, error: `能量不足（需要費用 ${actualCost}）` };
+    return { ok: false, error: `能量不足（原費 ${card.cost}，減輕後需支付 ${actualCost}）` };
   }
 
-  const payRes = payCost(state, pIdx, actualCost, catalog);
+  const payRes = payCost(state, pIdx, actualCost, catalog, { deferAnnihilation: true });
   if (!payRes.ok) return payRes;
 
   p.hand.splice(hIdx, 1);
@@ -1223,12 +1417,16 @@ function handleDeployNexus(
     exhausted: false,
   };
   p.nexuses.push(nex);
+  checkAnnihilation(state, pIdx, catalog);
+
   addLog(
     state,
     pIdx,
-    `${p.name} 支付費用 ${actualCost}，配置核心卡「${card.name}」！`,
+    `${p.name} 支付費用 ${actualCost}${reducedBy > 0 ? `（減輕 ${reducedBy}）` : ''}，配置核心卡「${card.name}」！`,
     'action'
   );
+  triggerOnDeployNexusEffects(makeEffectCtx(state, catalog, pIdx, card));
+  checkWinner(state);
   return { ok: true };
 }
 
@@ -1251,6 +1449,7 @@ function handlePlayMagic(
   }
 
   const actualCost = calculateActualCost(card, p, catalog);
+  const reducedBy = card.cost - actualCost;
   const payRes = payCost(state, pIdx, actualCost, catalog);
   if (!payRes.ok) return payRes;
 
@@ -1258,7 +1457,7 @@ function handlePlayMagic(
   addLog(
     state,
     pIdx,
-    `${p.name} 支付費用 ${actualCost}，使用${action.timing === 'flash' ? '【靈動】' : '【主要】'}魔法卡「${card.name}」！`,
+    `${p.name} 支付費用 ${actualCost}${reducedBy > 0 ? `（減輕 ${reducedBy}）` : ''}，使用${action.timing === 'flash' ? '【靈動】' : '【主要】'}魔法卡「${card.name}」！`,
     'action'
   );
 
@@ -1273,12 +1472,19 @@ function handlePlayMagic(
     addLog(
       state,
       pIdx,
-      `提示：「${card.name}」為特殊效果魔法，若需額外調整可使用右側「手動微調面板」完成結算。`,
+      `提示：「${card.name}」含特殊條件或未匹配目標，如需補充結算可使用右側「手動微調面板」。`,
       'system'
     );
   }
 
   p.trash.unshift(inst);
+  if (state.phase === 'attack' && state.battle.subStep !== 'idle') {
+    state.battle.usedMagicsThisBattle.push({
+      playerIndex: pIdx,
+      uid: inst.uid,
+      cardId: inst.cardId,
+    });
+  }
   checkWinner(state);
   return { ok: true };
 }
@@ -1295,9 +1501,9 @@ function handleFlashAwaken(
   if (!target || !source || target.uid === source.uid) {
     return { ok: false, error: '請選擇不同的己方靈魂卡進行【覺醒／超覺醒】能量轉移' };
   }
-  const awakenType = getAwakenType(target, catalog);
+  const awakenType = getAwakenType(target, catalog, p);
   if (!awakenType) {
-    return { ok: false, error: '目標靈魂卡並不持有【覺醒】或【超覺醒】' };
+    return { ok: false, error: '目標靈魂卡於目前 Lv 並不持有【覺醒】或【超覺醒】' };
   }
   const amount = Math.max(1, Math.min(action.amount, source.cores));
   if (source.cores < amount) return { ok: false, error: '來源靈魂卡能量不足' };
@@ -1316,14 +1522,14 @@ function handleFlashAwaken(
     addLog(
       state,
       pIdx,
-      `【超覺醒】將 ${amount} 個能量移至「${catalog[target.cardId]?.name}」（BP ${getUnitBP(target, catalog)}），並回復自身！`,
+      `【超覺醒】將 ${amount} 個能量移至「${catalog[target.cardId]?.name}」（BP ${unitBpNow(state, target, catalog)}），並回復自身！`,
       'effect'
     );
   } else {
     addLog(
       state,
       pIdx,
-      `【覺醒】將 ${amount} 個能量移至「${catalog[target.cardId]?.name}」（BP ${getUnitBP(target, catalog)}）！`,
+      `【覺醒】將 ${amount} 個能量移至「${catalog[target.cardId]?.name}」（BP ${unitBpNow(state, target, catalog)}）！`,
       'effect'
     );
   }
@@ -1353,11 +1559,11 @@ function handleFlashSwiftSummon(
   if (p.reserve < actualCost + initCores) {
     return {
       ok: false,
-      error: `【神速】需完全由預備區支付費用(${actualCost})與維持能量(${initCores})，目前預備區僅 ${p.reserve}`,
+      error: `【神速】需完全由預備區支付減輕後費用(${actualCost})與維持能量(${initCores})，目前預備區僅 ${p.reserve}`,
     };
   }
 
-  const payRes = payCost(state, pIdx, actualCost, catalog, true);
+  const payRes = payCost(state, pIdx, actualCost, catalog, { reserveOnly: true });
   if (!payRes.ok) return payRes;
 
   const moveSoul =
@@ -1385,7 +1591,7 @@ function handleFlashSwiftSummon(
   addLog(
     state,
     pIdx,
-    `【神速】${p.name} 從預備區支付 ${actualCost} 費用，靈動召喚「${card.name}」（BP ${getUnitBP(newUnit, catalog)}）！`,
+    `【神速】${p.name} 從預備區支付 ${actualCost} 費用，靈動召喚「${card.name}」（BP ${unitBpNow(state, newUnit, catalog)}）！`,
     'effect'
   );
   triggerOnSummonEffects(
@@ -1482,7 +1688,6 @@ function handleBraveAttach(
   const chk = canBraveCombine(bCard, target, catalog);
   if (!chk.ok) return { ok: false, error: chk.reason };
 
-  // 移除靈魂狀態合體卡，能量合併至目標靈魂卡（P.36）
   p.field.splice(bIdx, 1);
   target.cores += braveUnit.cores;
   if (braveUnit.hasSoulCore) target.hasSoulCore = true;
@@ -1492,7 +1697,7 @@ function handleBraveAttach(
   addLog(
     state,
     pIdx,
-    `【合體】「${bCard.name}」與「${catalog[target.cardId]?.name}」完成合體（總 BP ${getUnitBP(target, catalog)}）！`,
+    `【合體】「${bCard.name}」與「${catalog[target.cardId]?.name}」完成合體（總 BP ${unitBpNow(state, target, catalog)}）！`,
     'action'
   );
   return { ok: true };
@@ -1516,7 +1721,6 @@ function handleBraveSeparate(
   unit.brave = null;
 
   if (coresToPlace < lv1Core) {
-    // 未放置足夠能量維持 Lv1，分離後直接移至廢棄區（P.37）
     p.trash.unshift({ uid: attached.uid, cardId: attached.cardId });
     addLog(
       state,
@@ -1573,7 +1777,6 @@ function handleBraveSwap(
   const srcBrave = src.brave;
   const dstBrave = dst.brave;
 
-  // 暫時清空以檢查條件
   src.brave = null;
   dst.brave = null;
 
@@ -1680,7 +1883,7 @@ function applyManualAdjust(
     }
     case 'bounce_unit': {
       if (!action.targetUid) return { ok: false, error: '請選擇目標靈魂卡' };
-      bounceUnit(state, action.targetPlayer, action.targetUid, catalog, false);
+      bounceUnit(state, action.targetPlayer, action.targetUid, catalog, 'hand');
       return { ok: true };
     }
     case 'modify_bp': {
@@ -1690,7 +1893,7 @@ function applyManualAdjust(
       addLog(
         state,
         actor,
-        `【手動微調】${actorName} 調整「${catalog[u.cardId]?.name}」BP ${amt >= 0 ? `+${amt}` : amt}（現為 ${getUnitBP(u, catalog)}）。`,
+        `【手動微調】${actorName} 調整「${catalog[u.cardId]?.name}」BP ${amt >= 0 ? `+${amt}` : amt}（現為 ${unitBpNow(state, u, catalog)}）。`,
         'manual'
       );
       return { ok: true };

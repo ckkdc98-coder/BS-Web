@@ -1,8 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import {
   calculateActualCost,
+  calculateReductionDetail,
   canBraveCombine,
+  COLOR_LABELS_ZH,
   getAwakenType,
+  getFieldSymbols,
   getMagicTimings,
   getNexusLevel,
   getUnitBP,
@@ -12,6 +15,7 @@ import {
   isSwiftCard,
   PHASE_LABELS_ZH,
   type CardCatalog,
+  type CardColor,
   type CardData,
   type FieldUnit,
   type GameAction,
@@ -113,9 +117,31 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     );
   }, [selectedUnit, state.players]);
 
-  // Helper: cast PlayerState compatible view for calculateActualCost
+  const bpContext = useMemo(
+    () => ({ activePlayer: state.activePlayer, phase: state.phase }),
+    [state.activePlayer, state.phase]
+  );
+
+  const unitBpOf = (unit: FieldUnit, owner: PlayerIndex) =>
+    getUnitBP(unit, catalog, state.players[owner], bpContext);
+
+  const myFieldSymbols = useMemo(() => getFieldSymbols(me, catalog), [me, catalog]);
+  const myActiveSymbolEntries = useMemo(
+    () =>
+      (['red', 'purple', 'green', 'white', 'yellow', 'blue'] as CardColor[])
+        .map((c) => [c, myFieldSymbols[c]] as const)
+        .filter(([, n]) => n > 0),
+    [myFieldSymbols]
+  );
+
+  // Helper: exact bipartite cost reduction
   const actualCostOf = (card: CardData, p: MaskedPlayerState) =>
-    calculateActualCost(card, p as unknown as Parameters<typeof calculateActualCost>[1], catalog);
+    calculateActualCost(card, p, catalog);
+
+  const selectedHandReduction = useMemo(
+    () => (selectedHandCard ? calculateReductionDetail(selectedHandCard, me, catalog) : null),
+    [selectedHandCard, me, catalog]
+  );
 
   // Determine prompt text for the central Battle Banner
   const bannerPrompt = useMemo(() => {
@@ -184,7 +210,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     const card = catalog[unit.cardId];
     if (!card) return null;
     const lv = getUnitLevel(unit, catalog);
-    const bp = getUnitBP(unit, catalog);
+    const bp = unitBpOf(unit, owner);
+    const baseRowBp = card.levels.find((l) => l.lv === lv)?.bp ?? 0;
+    const braveBp = unit.brave ? catalog[unit.brave.cardId]?.braveBp ?? 0 : 0;
+    const isBoosted = bp > baseRowBp + braveBp;
     const syms = getUnitSymbols(unit, catalog);
     const braveCard = unit.brave ? catalog[unit.brave.cardId] : null;
     const isAttacker = state.battle.attackerUid === unit.uid;
@@ -229,7 +258,7 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
           </div>
         )}
         <div className="unit-bp-bar">
-          <span style={{ color: unit.tempBpTurn + unit.tempBpBattle > 0 ? '#7ef0b3' : '#fff' }}>
+          <span style={{ color: isBoosted ? '#7ef0b3' : '#fff' }}>
             {bp}
           </span>
           <span style={{ color: 'var(--gold-bright)', fontSize: 10 }}>
@@ -246,10 +275,10 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
     return me.field.filter((u) => canBraveCombine(selectedHandCard, u, catalog).ok);
   }, [selectedHandCard, me.field, catalog]);
 
-  // Eligible Awaken sources when my selected unit has Awaken / Super Awaken in Flash
+  // Eligible Awaken sources when my selected unit has Awaken / Super Awaken in Flash (includes Nexus-granted Awaken!)
   const awakenType =
     selectedFieldUnit && selectedUnit?.owner === viewerIdx
-      ? getAwakenType(selectedFieldUnit, catalog)
+      ? getAwakenType(selectedFieldUnit, catalog, me)
       : null;
 
   const myBraveOnFieldTargets = useMemo(() => {
@@ -452,12 +481,12 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
               <strong>{catalog[selectedFieldUnit.cardId]?.name}</strong>
               <span style={{ color: 'var(--text-secondary)', marginLeft: 8 }}>
                 Lv{getUnitLevel(selectedFieldUnit, catalog)}｜BP{' '}
-                {getUnitBP(selectedFieldUnit, catalog)}｜能量 {selectedFieldUnit.cores}
+                {unitBpOf(selectedFieldUnit, viewerIdx)}｜能量 {selectedFieldUnit.cores}
                 {selectedFieldUnit.hasSoulCore ? '（含靈魂能量）' : ''}
               </span>
-              {getUnitKeywords(selectedFieldUnit, catalog).length > 0 && (
+              {getUnitKeywords(selectedFieldUnit, catalog, me).length > 0 && (
                 <span style={{ marginLeft: 8, color: '#8ccaff' }}>
-                  {getUnitKeywords(selectedFieldUnit, catalog)
+                  {getUnitKeywords(selectedFieldUnit, catalog, me)
                     .map((k) => `【${k}】`)
                     .join('')}
                 </span>
@@ -677,13 +706,27 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
             <span className="stat-chip">
               <span className={`core-gem ${me.trashHasSoulCore ? 'soul' : ''}`} style={{ opacity: 0.6 }} /> 廢能量 {me.trashCores}
             </span>
+            {myActiveSymbolEntries.length > 0 && (
+              <span className="stat-chip" title="目前場地可提供減輕之標誌總數">
+                標誌
+                {myActiveSymbolEntries.map(([col, cnt]) => (
+                  <span
+                    key={col}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 2, marginLeft: 2 }}
+                  >
+                    <span className={`attr-dot sm attr-${col}`}>{COLOR_LABELS_ZH[col]}</span>
+                    <span>×{cnt}</span>
+                  </span>
+                ))}
+              </span>
+            )}
             <span className="stat-chip">牌組 {me.deckCount}</span>
             <span className="stat-chip">廢棄區 {me.trash.length}</span>
           </div>
         </div>
 
         {/* Selected Hand Card Action Bar */}
-        {!isSpectator && selectedHandInst && selectedHandCard && (
+        {!isSpectator && selectedHandInst && selectedHandCard && selectedHandReduction && (
           <div
             style={{
               display: 'flex',
@@ -701,7 +744,8 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
             <div>
               <strong>{selectedHandCard.name}</strong>
               <span style={{ color: 'var(--gold-bright)', marginLeft: 8, fontFamily: 'var(--font-mono)' }}>
-                減輕後費用：{actualCostOf(selectedHandCard, me)}（原費 {selectedHandCard.cost}）
+                原費 {selectedHandReduction.baseCost} − 減輕 {selectedHandReduction.reducedBy} ＝ 實付{' '}
+                {selectedHandReduction.actualCost}
               </span>
               {selectedFieldUnit && (
                 <span style={{ color: 'var(--text-secondary)', marginLeft: 8 }}>

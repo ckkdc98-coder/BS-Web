@@ -3,9 +3,9 @@ import {
   CardCatalog,
   calculateActualCost,
   canBraveCombine,
-  getTotalPayableCores,
   getUnitBP,
   getUnitSymbols,
+  unitCannotBlock,
 } from './rules.js';
 import { getMagicTimings, isSwiftCard } from './effects.js';
 
@@ -22,6 +22,9 @@ export function computeAIAction(
   const ai = state.players[aiIndex];
   const oppIndex: PlayerIndex = aiIndex === 0 ? 1 : 0;
   const opp = state.players[oppIndex];
+  const ctx = { activePlayer: state.activePlayer, phase: state.phase };
+  const bpOf = (u: typeof ai.field[0]) =>
+    getUnitBP(u, catalog, state.players[u.owner], ctx);
 
   // 1. 起始調度
   if (state.phase === 'mulligan' && !ai.mulliganDone) {
@@ -56,25 +59,26 @@ export function computeAIAction(
 
     // 若防守方快要輸或場上沒有阻擋者，嘗試使用防禦魔法或神速
     if (isDefender && attacker) {
-      // 嘗試使用能破壞攻擊者或結束攻擊階段的靈動魔法
-      for (const inst of ai.hand) {
-        const card = catalog[inst.cardId];
-        if (!card || card.category !== 'magic') continue;
-        if (!getMagicTimings(card).hasFlash) continue;
-        const cost = calculateActualCost(card, ai, catalog);
-        if (cost > ai.reserve) continue;
-        const txt = card.effectsJa.join(' ');
-        if (
-          /アタックステップを終了|ライフは減らない|破壊|疲労|手札に戻す|BP\+/.test(txt) &&
-          (ai.life <= 2 || blocker !== undefined)
-        ) {
-          return {
-            type: 'PLAY_MAGIC',
-            handUid: inst.uid,
-            timing: 'flash',
-            targetUid: /BP\+/.test(txt) ? blocker?.uid : attacker.uid,
-            targetOwner: /BP\+/.test(txt) ? aiIndex : oppIndex,
-          };
+      if (!state.battle.defenderMagicLocked) {
+        for (const inst of ai.hand) {
+          const card = catalog[inst.cardId];
+          if (!card || card.category !== 'magic') continue;
+          if (!getMagicTimings(card).hasFlash) continue;
+          const cost = calculateActualCost(card, ai, catalog);
+          if (cost > ai.reserve) continue;
+          const txt = card.effectsJa.join(' ');
+          if (
+            /アタックステップを終了|ライフは減らない|破壊|疲労|手札に戻す|BP\+/.test(txt) &&
+            (ai.life <= 2 || blocker !== undefined)
+          ) {
+            return {
+              type: 'PLAY_MAGIC',
+              handUid: inst.uid,
+              timing: 'flash',
+              targetUid: /BP\+/.test(txt) ? blocker?.uid : attacker.uid,
+              targetOwner: /BP\+/.test(txt) ? aiIndex : oppIndex,
+            };
+          }
         }
       }
 
@@ -99,8 +103,8 @@ export function computeAIAction(
 
     // 攻擊方在被阻擋且 BP 略遜時，嘗試使用 BP+ 靈動魔法反殺
     if (!isDefender && attacker && blocker) {
-      const atkBp = getUnitBP(attacker, catalog);
-      const blkBp = getUnitBP(blocker, catalog);
+      const atkBp = bpOf(attacker);
+      const blkBp = bpOf(blocker);
       if (atkBp <= blkBp) {
         for (const inst of ai.hand) {
           const card = catalog[inst.cardId];
@@ -127,27 +131,30 @@ export function computeAIAction(
   // 4. 宣告阻擋
   if (state.phase === 'attack' && state.battle.subStep === 'block' && state.activePlayer !== aiIndex) {
     const attacker = opp.field.find((u) => u.uid === state.battle.attackerUid);
-    const refreshed = ai.field.filter((u) => !u.exhausted);
+    const refreshed = ai.field.filter(
+      (u) =>
+        !u.exhausted &&
+        !unitCannotBlock(u, catalog) &&
+        (state.battle.unblockableMaxBp === null || bpOf(u) > state.battle.unblockableMaxBp)
+    );
     if (!attacker || refreshed.length === 0 || attacker.cannotBeBlockedBattle) {
       return { type: 'DECLARE_BLOCK', blockerUid: null };
     }
 
-    const atkBp = getUnitBP(attacker, catalog);
+    const atkBp = bpOf(attacker);
     const atkDmg = getUnitSymbols(attacker, catalog);
 
     // 找能擊敗攻擊者的最小 BP 阻擋者
     const winners = refreshed
-      .filter((u) => getUnitBP(u, catalog) > atkBp)
-      .sort((a, b) => getUnitBP(a, catalog) - getUnitBP(b, catalog));
+      .filter((u) => bpOf(u) > atkBp)
+      .sort((a, b) => bpOf(a) - bpOf(b));
     if (winners.length > 0) {
       return { type: 'DECLARE_BLOCK', blockerUid: winners[0].uid };
     }
 
     // 若生命值吃下傷害就會輸，或對手發動【激突】，強制以最弱者阻擋
     if (ai.life <= atkDmg || state.battle.clashActive) {
-      const cheapest = [...refreshed].sort(
-        (a, b) => getUnitBP(a, catalog) - getUnitBP(b, catalog)
-      );
+      const cheapest = [...refreshed].sort((a, b) => bpOf(a) - bpOf(b));
       return { type: 'DECLARE_BLOCK', blockerUid: cheapest[0].uid };
     }
 

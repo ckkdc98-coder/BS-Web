@@ -165,9 +165,13 @@ export interface BattleState {
   flashConsecutivePasses: number;
   clashActive: boolean;
   curseActive: boolean;
+  radianceActive: boolean;
   windstormCount: number;
   endAttackStepPending: boolean;
   preventLifeDamage: boolean;
+  defenderMagicLocked: boolean;
+  unblockableMaxBp: number | null;
+  usedMagicsThisBattle: { playerIndex: PlayerIndex; uid: string; cardId: string }[];
   pendingBraveLeave: PendingBraveLeave | null;
 }
 
